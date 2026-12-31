@@ -1,0 +1,3829 @@
+<?xml version="1.0"?>
+<config version="11.1.0" urldb="paloaltonetworks" detail-version="11.1.10">
+  <mgt-config>
+    <users>
+      <entry name="admin">
+        <phash>$5$jhrkrtji$xQPwgtJuGUJ7x8UKxv8S6CzZGLPNb3DZEW2f0/k/1F3</phash>
+        <permissions>
+          <role-based>
+            <superreader>yes</superreader>
+          </role-based>
+        </permissions>
+        <description>Admin - Default access - Read only</description>
+      </entry>
+      <entry name="tsadmin">
+        <permissions>
+          <role-based>
+            <superuser>yes</superuser>
+          </role-based>
+        </permissions>
+        <description>Techsec admin</description>
+        <phash>$5$uhqbqgct$B2cKbl5srRLXZBhLo8spa0f5z7SPPKniMIe.Mm3sJY9</phash>
+      </entry>
+      <entry name="read">
+        <permissions>
+          <role-based>
+            <superreader>yes</superreader>
+          </role-based>
+        </permissions>
+        <phash>$5$gtqxqgdb$nRDNPxRyg4hi5X4sFr2EE7RPdqk488t8SVWyFh3.dSB</phash>
+      </entry>
+      <entry name="socadmin">
+        <permissions>
+          <role-based>
+            <deviceadmin/>
+          </role-based>
+        </permissions>
+        <description>SOC team access</description>
+        <phash>$5$eedcvfxo$0Je.tn8beaGDlEUIA20.IQRbqFmBBh8vjnhMFeEqCG3</phash>
+      </entry>
+    </users>
+    <password-complexity>
+      <enabled>yes</enabled>
+      <minimum-length>8</minimum-length>
+    </password-complexity>
+  </mgt-config>
+  <shared>
+    <application/>
+    <application-group/>
+    <service/>
+    <service-group/>
+    <botnet>
+      <configuration>
+        <http>
+          <dynamic-dns>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </dynamic-dns>
+          <malware-sites>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </malware-sites>
+          <recent-domains>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </recent-domains>
+          <ip-domains>
+            <enabled>yes</enabled>
+            <threshold>10</threshold>
+          </ip-domains>
+          <executables-from-unknown-sites>
+            <enabled>yes</enabled>
+            <threshold>5</threshold>
+          </executables-from-unknown-sites>
+        </http>
+        <other-applications>
+          <irc>yes</irc>
+        </other-applications>
+        <unknown-applications>
+          <unknown-tcp>
+            <destinations-per-hour>10</destinations-per-hour>
+            <sessions-per-hour>10</sessions-per-hour>
+            <session-length>
+              <maximum-bytes>100</maximum-bytes>
+              <minimum-bytes>50</minimum-bytes>
+            </session-length>
+          </unknown-tcp>
+          <unknown-udp>
+            <destinations-per-hour>10</destinations-per-hour>
+            <sessions-per-hour>10</sessions-per-hour>
+            <session-length>
+              <maximum-bytes>100</maximum-bytes>
+              <minimum-bytes>50</minimum-bytes>
+            </session-length>
+          </unknown-udp>
+        </unknown-applications>
+      </configuration>
+      <report>
+        <topn>100</topn>
+        <scheduled>yes</scheduled>
+      </report>
+    </botnet>
+    <log-settings>
+      <syslog>
+        <entry name="Syslog">
+          <server>
+            <entry name="TS_syslog">
+              <transport>UDP</transport>
+              <port>514</port>
+              <format>BSD</format>
+              <server>192.168.9.139</server>
+              <facility>LOG_USER</facility>
+            </entry>
+          </server>
+        </entry>
+        <entry name="Wazuh_Syslog">
+          <server>
+            <entry name="Wazuh_Syslog">
+              <transport>UDP</transport>
+              <port>514</port>
+              <format>BSD</format>
+              <server>192.168.9.208</server>
+              <facility>LOG_USER</facility>
+            </entry>
+          </server>
+        </entry>
+      </syslog>
+    </log-settings>
+    <certificate>
+      <entry name="VPN-CERT">
+        <subject-hash>9694813f</subject-hash>
+        <issuer-hash>9694813f</issuer-hash>
+        <not-valid-before>Jan 23 22:44:24 2026 GMT</not-valid-before>
+        <issuer>/CN=vpn.techsecdigital.com</issuer>
+        <not-valid-after>Jan 23 22:44:24 2027 GMT</not-valid-after>
+        <common-name>vpn.techsecdigital.com</common-name>
+        <expiry-epoch>1800744264</expiry-epoch>
+        <ca>yes</ca>
+        <subject>/CN=vpn.techsecdigital.com</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIC7TCCAdWgAwIBAgIUPi8WIY9vm/axjAiF/FJnYn+FLa0wDQYJKoZIhvcNAQEL
+BQAwITEfMB0GA1UEAwwWdnBuLnRlY2hzZWNkaWdpdGFsLmNvbTAeFw0yNjAxMjMy
+MjQ0MjRaFw0yNzAxMjMyMjQ0MjRaMCExHzAdBgNVBAMMFnZwbi50ZWNoc2VjZGln
+aXRhbC5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDJsfUFgJHJ
+QSXxVHUHcwzpQZ6Yl5166sXQAzjpbiWYySCtxUpPDMbo7wJ5kF/W4hnV+PfT2MKW
+YJDzUsZd/wb5BilxlwWJ2N2K7Ozv9yNqvMNAn0wKIMA+lX1y889FhcJa50a5KctY
+ebXPoi/R7XMWsnfh1SLTdWVnxRTe7oXZqnuZPDGjFunbfJOZ8oBdjTev95cwJ9oL
+wBjRFvOj04oMujffbwx9dqfB0yjVEFuhx3y4529asWfWlQmoZB8lq6Y5mCYRlYiz
+EhOGym6ATYT+pNmyA4wrXsGDZGlRP0z7Gfjh+OkZniBy61yx924sulP8cAjXLx+G
+hJ85R/BFlfgRAgMBAAGjHTAbMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgIEMA0G
+CSqGSIb3DQEBCwUAA4IBAQA/C2N81dJ4zulfTTGVfkkKVH3M61tqysVu6Xt8lLGJ
+hUkffdBstBFU4yeDN7rxVuSvpNjFCuuJQ9L6MFrjgY1KY47YzdgBDYiIF014DS8H
+wGgznWAKRmmwbG4KXGudSW3/f5FNE24xzqdP/rjwjowo7G38PlhB4qwwzgmFatG4
+1iWBbH7pVd/5fNgYE3hTp9/jiEVDMUUc6P38fdisDW7qn57vDrU5eR4/ZcROy0Cb
+7qkza2KVZgirMqLi/YKkl4cnLP4AK2turzoEmsn2BMOt0tJ7YucHs9E4ShS5joNK
+XjTqybal3xHDPI5ckdXx9PIDejMmduvOCJVIEWWzSxw9
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==dcWF21xJaG47mtu9//jQpCdUQO0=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</private-key>
+      </entry>
+      <entry name="GP-CERTT">
+        <subject-hash>3c03bdd4</subject-hash>
+        <issuer-hash>9694813f</issuer-hash>
+        <not-valid-before>Jan 27 20:31:08 2026 GMT</not-valid-before>
+        <issuer>/CN=vpn.techsecdigital.com</issuer>
+        <not-valid-after>Jan 27 20:31:08 2027 GMT</not-valid-after>
+        <common-name>59.152.52.18</common-name>
+        <expiry-epoch>1801081868</expiry-epoch>
+        <ca>no</ca>
+        <subject>/CN=59.152.52.18</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIDIzCCAgugAwIBAgIEXN8ShTANBgkqhkiG9w0BAQsFADAhMR8wHQYDVQQDDBZ2
+cG4udGVjaHNlY2RpZ2l0YWwuY29tMB4XDTI2MDEyNzIwMzEwOFoXDTI3MDEyNzIw
+MzEwOFowFzEVMBMGA1UEAwwMNTkuMTUyLjUyLjE4MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEA0V9+VGED+Y9e8ayfCHXv7MYJ9+Sd+87KzuDprSqnYCOO
+s99XhY5dGEj9nr/Ek/M5QWvGDeJanPkmjStBNUpVWaC92cSLKTDAh2ehvcprtoAk
+nmOwayc4hot5zLJYlxtBgbodPDHYLNlIvhG1ZiBaO/Ii5tBCILbKQ15E44+Cn3sb
+zJ9L2Rc5znZ6tFO6wvFuYkjW6RiMWi3SSPR/l3ITKuBVvqhQV2gyVQfqJGqTA6Wn
+5O5JsKS10P/PaY94GIKdaeeUuCpL/ECn/usXHm62DkuRzWe1j20oDtVt5KOFUm7o
+qmSlYi9+bGc8NwLQOpbgPp6WelW2/DJ9//9Z/j7bcwIDAQABo20wazAJBgNVHRME
+AjAAMAsGA1UdDwQEAwIDuDAnBgNVHSUEIDAeBggrBgEFBQcDAQYIKwYBBQUHAwIG
+CCsGAQUFBwMFMAkGA1UdIwQCMAAwHQYDVR0OBBYEFFMcy0Hmx6qWDxqwm4zr0MZp
+2//5MA0GCSqGSIb3DQEBCwUAA4IBAQCHD2G4+niVCZ352B14u9RMiIKLoP8tsgD6
+sEzPU58UGo/oi02E7VcAz00VegX4JGr3DGBL0XvVDnPVgUhy65YMguJ4vlVL3GSV
+68CjpOCd3yjd5KUpkqRxBCDnnOkYQOGLv+lXNj3/e1upofYDR/9B9Ho00jdf9R4R
+469wYnCi+pTmMv80wsyFnv/xQqLbs6imZ1fxPYW/kCoXmiQ5NDeUiS3kJL2Ulmhx
+9p2sBADIh6Dm8KDmrXBRpJxsYPxmBH1zMmT0eW3kMFLOaEob/xyut3WGDRw8t3YL
+xQvODf6WWp7x+dt3xCLH9wBbE3NEuUf7KmmOf7vLCfPwr9dazCzu
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==XUBCF1Y/t/YfrZ3aen0ixxeazHI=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</private-key>
+      </entry>
+      <entry name="ts_fw_cert">
+        <subject-hash>983a0c02</subject-hash>
+        <issuer-hash>983a0c02</issuer-hash>
+        <not-valid-before>Apr 17 03:45:49 2026 GMT</not-valid-before>
+        <issuer>/CN=192.168.9.1</issuer>
+        <not-valid-after>Apr 18 03:45:49 2027 GMT</not-valid-after>
+        <common-name>192.168.9.1</common-name>
+        <expiry-epoch>1808019949</expiry-epoch>
+        <ca>yes</ca>
+        <subject>/CN=192.168.9.1</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIC1zCCAb+gAwIBAgIUMXW0YvbgCEZrM+tlyhQtwUhh63MwDQYJKoZIhvcNAQEL
+BQAwFjEUMBIGA1UEAwwLMTkyLjE2OC45LjEwHhcNMjYwNDE3MDM0NTQ5WhcNMjcw
+NDE4MDM0NTQ5WjAWMRQwEgYDVQQDDAsxOTIuMTY4LjkuMTCCASIwDQYJKoZIhvcN
+AQEBBQADggEPADCCAQoCggEBALBm8auP1o62TYwZILhDkibsOvILo4ayXPOp6L2S
+8kSzBePryA1uaRzV/+9UoEB0Y8oeydQ69XwnIjCA8y+3Wq77S4+k4zbbVQ3Fhve+
+UYbL3rYp6MNOQuRhvhiRX2KNju7DNBBve2PEqE7G5t0XZIGQOgOPO8HXKdYpyVQv
+oiSv9MgQfv6Zf7gMdP0QqA19MZBD+EjHzomYObPi8IeRAMxJUvqTD+NasswCxHfT
+9eJxpYN+D7sFyYs6ykAz1BOrZ4bDI0+wdC7s3BBvM/oxcjI3hEfOLNoGtHrLOLiR
+NVXChP2i1eXshbJIMw9TOX7nA/IyWwJkmBeb3n/D1wuma/sCAwEAAaMdMBswDAYD
+VR0TBAUwAwEB/zALBgNVHQ8EBAMCAgQwDQYJKoZIhvcNAQELBQADggEBAGkXxVtA
+DQqWI/YA+uQhyH8V56zSuGCWRYVduLiovQv+wa3LsqUXoXzqtrYjWY7otdITCqT4
+WCgZ2cS3FwMLL4U1JBPZK2nq4u/6hJapyiMxnE/mlsRXAa7PvP1AFmt0wzYPDMpQ
+Rr/SNwTdxflAHZkANxdPcXf06ku1Z1lmQq3e0ELjcojn3Af+lUOLVnVCDhAxkzGe
+TnJGAFO74onjOcgljZVNc1XBGy9zegIdUjQVrDhgsn4w1wgXWNcN4hpX79YS4ijT
+ERC0T/b8VluHTb7K6KjUc4T5xjKlOwKs8ixbJTbXUcM6BLH+IF0XLoCMWIvkx9Ng
+l1cNwdoib6paNBs=
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==YenjW2IrARd36AxBDF/kIbntowo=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</private-key>
+      </entry>
+      <entry name="fw-mgmt-cert">
+        <subject-hash>a36b98c2</subject-hash>
+        <issuer-hash>983a0c02</issuer-hash>
+        <not-valid-before>Apr 17 03:45:50 2026 GMT</not-valid-before>
+        <issuer>/CN=192.168.9.1</issuer>
+        <not-valid-after>Apr 17 03:45:50 2027 GMT</not-valid-after>
+        <common-name>fw-mgmt.local</common-name>
+        <expiry-epoch>1807933550</expiry-epoch>
+        <ca>no</ca>
+        <subject>/CN=fw-mgmt.local</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIDGTCCAgGgAwIBAgIEXN8SiTANBgkqhkiG9w0BAQsFADAWMRQwEgYDVQQDDAsx
+OTIuMTY4LjkuMTAeFw0yNjA0MTcwMzQ1NTBaFw0yNzA0MTcwMzQ1NTBaMBgxFjAU
+BgNVBAMMDWZ3LW1nbXQubG9jYWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+AoIBAQC9SVITRHx8hGPWM+e+r8nXlOFa/uEfSpy8oBT54JRixVhYM3UaIV3acYC9
+2BR4VAFxLQHZnO/01dPGS7VPDQdisPxGsQH07oc3Lsq2BzKMzjAWaFFh1loxq75j
+6DJJY6H1uruHqad+fN2veP/i47P+t+DEDPGuRS+btm64SuPEGqyUJsWKApGfAL1A
+Lv6H360IZt0tEtqj5yt/iqhzX/jgHOJGb04hAt6ihckcER1c32CaCFCow5a/RXTr
+gRgrsyIViCd5bPm82tEEEFvSiIzVzLRHHAF8J9XNqd/FBelcUAVy1Fb5YMly4uUY
+cnC6JQe2qZnGGUwylzzfsJvJyk65AgMBAAGjbTBrMAkGA1UdEwQCMAAwCwYDVR0P
+BAQDAgO4MCcGA1UdJQQgMB4GCCsGAQUFBwMBBggrBgEFBQcDAgYIKwYBBQUHAwUw
+CQYDVR0jBAIwADAdBgNVHQ4EFgQUPHY5+L8sQEf/jM78rwnOxtM6TsUwDQYJKoZI
+hvcNAQELBQADggEBAK9anDWmU1dCshweXeDmWtaIrVsOdcUXcu3TYwfjAmXN4e3M
+ExWFAZXqOHvccc7kJ260+g6HWOWmZzeBR26xjonyGAKoFwnktL7xpin/LVbP96Ph
+nXYB52GWw6QEusUUQSMitRhALGbfoqKGicyr0OqW3zj/pBehFewc+mGp/DhY3I1D
+jNM8P1GoTpR/yZFi/yyHzjYmdmYBMCpZ4Dc6DYGaguaUWIJW13p1TJudZyzvMZGM
+O+wA1PkDPBFvXIAeXgY8urgumlQFaSc2mpBC4haQ/FOQ3qmf4czaM4TztEXdHc09
+8dPT3fHgGYn1Ghw8DwAdc2UenePFKBvNHBacLgA=
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==wLS3fGFv+1hmBQzG+KxslwWt5iA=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</private-key>
+      </entry>
+      <entry name="Mgmt_CERT">
+        <subject-hash>b3d51ecc</subject-hash>
+        <issuer-hash>b3d51ecc</issuer-hash>
+        <not-valid-before>Apr 17 03:45:51 2026 GMT</not-valid-before>
+        <issuer>/CN=access.paloalto.com</issuer>
+        <not-valid-after>Apr 17 03:45:51 2027 GMT</not-valid-after>
+        <common-name>access.paloalto.com</common-name>
+        <expiry-epoch>1807933551</expiry-epoch>
+        <ca>yes</ca>
+        <subject>/CN=access.paloalto.com</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIC5zCCAc+gAwIBAgIUTrxHwZny/6kHp0n8ZwYe8kZYnT8wDQYJKoZIhvcNAQEL
+BQAwHjEcMBoGA1UEAwwTYWNjZXNzLnBhbG9hbHRvLmNvbTAeFw0yNjA0MTcwMzQ1
+NTFaFw0yNzA0MTcwMzQ1NTFaMB4xHDAaBgNVBAMME2FjY2Vzcy5wYWxvYWx0by5j
+b20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDL6m12hn3YwF0OXK31
+Unr4b3zeJ09SvAwLURneV/y3HSlA83Yzy9Rkj6VHLpQzOzIxdsIG3HsgqTASrIs8
+1tAiqrqMHegiVX5+IGFniKAoNg2KbbmcPshnKB3kAPhcS2n2GOdKpCBty8MvkX1T
+fzzbAE9pVInkKy1ZNGNJy+fVm60xjkGlW6U1jOSzNkGSqwxL3BT2qiDVzxIU2Txq
+tRzjbn9uGzQ63wbqjS7ziFj9hLhuakU1Qw/uKo1oWRvxczYviHwuVj9zbzkkJyX9
+mbThWoWZgUpqm/OG159X6Cbi8n/Cly31aljxkEIdSsx4oLaiUU4gbIQUmIjaGqhJ
+EgY/AgMBAAGjHTAbMAwGA1UdEwQFMAMBAf8wCwYDVR0PBAQDAgIEMA0GCSqGSIb3
+DQEBCwUAA4IBAQCF9b4PMPn0aT2Lfz6aqZzOalmylpmOHbxsJyE0enbG6EJ0rLUY
+orCEUR7wjb1TC25etrFBz53ZRhGsCxq7+oOcvCDI92lxTHEA2aMTKaOOjPGJvITi
+gx8mXhOp7lpyqZ6YWaCFPGWsGHgU9hym9euPFTOYn3pT2FZrtiUMcOcnMRx8dPOm
+qDTEkN5x5B5CUjXkldo34seycJojnv0sT8n/CuZGkJ5DpPmt9dVRjua4MZCLsbEf
+fQLGobVZCViWUN/ZhaJsrmRVVw/IS1gTevhk3gAiPXSCpxjROo51VQtSH4sa/1pG
+6cfLw6LTrTXh5MyS9/nUlid0oeqiV92gNeVG
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==w9usKj/MYaYYtrUgXPlSIXXAnb4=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</private-key>
+      </entry>
+      <entry name="fw-mgmt">
+        <subject-hash>983a0c02</subject-hash>
+        <issuer-hash>b3d51ecc</issuer-hash>
+        <not-valid-before>Apr 17 03:45:52 2026 GMT</not-valid-before>
+        <issuer>/CN=access.paloalto.com</issuer>
+        <not-valid-after>Apr 17 03:45:52 2027 GMT</not-valid-after>
+        <common-name>192.168.9.1</common-name>
+        <expiry-epoch>1807933552</expiry-epoch>
+        <ca>no</ca>
+        <subject>/CN=192.168.9.1</subject>
+        <public-key>-----BEGIN CERTIFICATE-----
+MIIDHzCCAgegAwIBAgIEXN8SijANBgkqhkiG9w0BAQsFADAeMRwwGgYDVQQDDBNh
+Y2Nlc3MucGFsb2FsdG8uY29tMB4XDTI2MDQxNzAzNDU1MloXDTI3MDQxNzAzNDU1
+MlowFjEUMBIGA1UEAwwLMTkyLjE2OC45LjEwggEiMA0GCSqGSIb3DQEBAQUAA4IB
+DwAwggEKAoIBAQDS8fT0aZzawilZJZvrAYJAaoR8jc+QWbr3bmaToqdQtVNC73mP
+UU6ysWs89MR+oXLuhCwR384JuXfgDX4KuOeKJNrZltqVSG+Tm3YKB0sU65ceQhVo
+Q1TIdhY+hBgERCGS1gaDa04VMxAZP/UfnmQda2JQY3WmzDhwhZCmFQ7k9IuTC2ZT
+VYcqQQDy45OqzOqGgc3+PsK2rxYThMcdbVqbUe9J/BDgCPlczQvUuZUimEyfNDzL
+cBl/hNhBJ0iGNjQOWs+ZmM70slYj7/x6Lhw9f0GPB4FKrz9PI59lMfMrwKSQQlGJ
+sMjtskkXKR4b+rsnXoMEBS2YJjfKlNJb7cw5AgMBAAGjbTBrMAkGA1UdEwQCMAAw
+CwYDVR0PBAQDAgO4MCcGA1UdJQQgMB4GCCsGAQUFBwMBBggrBgEFBQcDAgYIKwYB
+BQUHAwUwCQYDVR0jBAIwADAdBgNVHQ4EFgQULeRf0GWmZ0gcAir51kjHJKKCzRIw
+DQYJKoZIhvcNAQELBQADggEBAF7758fqJKU0Z5KiKGtW6RnTJuXIXyb6HwdVCBUw
+IeEW2Fy5oy6MWis2JDIUM22PBFSsyhQ7MSfzikc0gPw0ZlABwPXvyKxxEdW1qXs+
+T6ylxKEfXQuWRnAEAB0DTYzBJJj2lSNseUHwcCdmmBADG5KWMkeJDE498lfh+NJd
+6OQJZJZvh/HsMyXqbNno9PufAe83G5zZPfbNmkmC6kRAI2tooO5ImiCV9zpEKipp
+2aRCVm7FVn8WtIkFZj3nwt2jBROsGXmu3wXQrWBZ8q18RUv140qll+C0gc3rX1vq
+SQ1/4zufb1Oqx7CVUpafUMGmrSNeEXjdJlYwcp7UKQHHPa4=
+-----END CERTIFICATE-----
+</public-key>
+        <algorithm>RSA</algorithm>
+        <private-key>-AQ==rSwKKMVJiJlWyYsD8s2z9XqZnLU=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</private-key>
+      </entry>
+    </certificate>
+    <ssl-tls-service-profile>
+      <entry name="vpn-ssl-profile">
+        <protocol-settings>
+          <min-version>tls1-2</min-version>
+          <max-version>tls1-3</max-version>
+          <keyxchg-algo-rsa>yes</keyxchg-algo-rsa>
+          <keyxchg-algo-dhe>yes</keyxchg-algo-dhe>
+          <keyxchg-algo-ecdhe>yes</keyxchg-algo-ecdhe>
+          <enc-algo-aes-128-cbc>yes</enc-algo-aes-128-cbc>
+          <enc-algo-aes-128-gcm>yes</enc-algo-aes-128-gcm>
+          <enc-algo-aes-chacha20-poly1305>yes</enc-algo-aes-chacha20-poly1305>
+          <enc-algo-aes-256-cbc>yes</enc-algo-aes-256-cbc>
+          <enc-algo-aes-256-gcm>yes</enc-algo-aes-256-gcm>
+          <auth-algo-sha1>yes</auth-algo-sha1>
+          <auth-algo-sha256>yes</auth-algo-sha256>
+          <auth-algo-sha384>yes</auth-algo-sha384>
+        </protocol-settings>
+        <certificate>GP-CERTT</certificate>
+      </entry>
+      <entry name="fw-ssl-profile">
+        <protocol-settings>
+          <min-version>tls1-2</min-version>
+          <max-version>tls1-3</max-version>
+          <keyxchg-algo-rsa>yes</keyxchg-algo-rsa>
+          <keyxchg-algo-dhe>no</keyxchg-algo-dhe>
+          <keyxchg-algo-ecdhe>yes</keyxchg-algo-ecdhe>
+          <enc-algo-aes-128-cbc>no</enc-algo-aes-128-cbc>
+          <enc-algo-aes-128-gcm>yes</enc-algo-aes-128-gcm>
+          <enc-algo-aes-chacha20-poly1305>yes</enc-algo-aes-chacha20-poly1305>
+          <enc-algo-aes-256-cbc>no</enc-algo-aes-256-cbc>
+          <enc-algo-aes-256-gcm>yes</enc-algo-aes-256-gcm>
+          <auth-algo-sha1>no</auth-algo-sha1>
+          <auth-algo-sha256>yes</auth-algo-sha256>
+          <auth-algo-sha384>yes</auth-algo-sha384>
+        </protocol-settings>
+        <certificate>fw-mgmt-cert</certificate>
+      </entry>
+    </ssl-tls-service-profile>
+    <authentication-profile>
+      <entry name="VPN-AUTH">
+        <method>
+          <local-database/>
+        </method>
+        <multi-factor-auth>
+          <mfa-enable>no</mfa-enable>
+        </multi-factor-auth>
+        <allow-list>
+          <member>Amritesh</member>
+          <member>Dinesh</member>
+          <member>Harshi</member>
+          <member>Jai</member>
+          <member>Jinesh</member>
+          <member>Karan</member>
+          <member>Mandar</member>
+          <member>Sachin</member>
+          <member>Saharsh</member>
+        </allow-list>
+      </entry>
+    </authentication-profile>
+    <local-user-database>
+      <user>
+        <entry name="Amritesh">
+          <phash>$5$fmtskhoh$RnsxGmhSiFvRqBubqacVuDuTZZHEafoKpFOooixEHQ7</phash>
+        </entry>
+        <entry name="Karan">
+          <phash>$5$yeqrqqvh$XwFSsMUE.4Cf9dUxlDujHS5SUrqpxVLzctz6fooSDS/</phash>
+        </entry>
+        <entry name="Dinesh">
+          <phash>$5$ibsrqebc$GbeGS7ed/tlsi.sLoKYGx8l7Tw0bszCE4jTrK5Av2QB</phash>
+        </entry>
+        <entry name="Saharsh">
+          <phash>$5$xfhngtiv$5/RWMAFtcmITBNl2aWsMlHl1V8mZqUv3SWiAuQ44ZC/</phash>
+        </entry>
+        <entry name="Jai">
+          <phash>$5$bfikxydk$6vq4BM9DWzy3/QGBeJBa0lqdxWrKPMsJw.XdoKCdXpB</phash>
+        </entry>
+        <entry name="Mandar">
+          <phash>$5$lgcsiuyj$3CMOc5JzSIuilxUEXBaUvIf70VOKyJ5yRLRtVvyXZ02</phash>
+        </entry>
+        <entry name="Jinesh">
+          <phash>$5$wgsshmmc$Tnf9Q2yJAcHhiWMTRcBc2uGhyYA1CwUY.0yVDrSFKp9</phash>
+        </entry>
+        <entry name="Sachin">
+          <phash>$5$kkqdusbd$UNZhl/UzVKXCXpJ7COAYE10MhtcbUWpf0c6SmkbAKL8</phash>
+        </entry>
+        <entry name="Harshi">
+          <phash>$5$hxydkgpf$lINBfSO1Q9YzBW4M7OCKVjYaMDYHZqQucK0nN.u1qM/</phash>
+        </entry>
+      </user>
+    </local-user-database>
+    <alg-override>
+      <application>
+        <entry name="sip">
+          <alg-disabled>yes</alg-disabled>
+        </entry>
+      </application>
+    </alg-override>
+    <reports/>
+  </shared>
+  <devices>
+    <entry name="localhost.localdomain">
+      <network>
+        <interface>
+          <ethernet>
+            <entry name="ethernet1/1">
+              <virtual-wire/>
+              <link-state>up</link-state>
+            </entry>
+            <entry name="ethernet1/2">
+              <virtual-wire/>
+            </entry>
+            <entry name="ethernet1/3">
+              <comment>Vlan-SOC</comment>
+              <layer3>
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <sdwan-link-settings>
+                  <upstream-nat>
+                    <enable>no</enable>
+                    <static-ip/>
+                  </upstream-nat>
+                  <enable>no</enable>
+                  <ipv6-enable>no</ipv6-enable>
+                </sdwan-link-settings>
+                <lldp>
+                  <enable>no</enable>
+                </lldp>
+                <units>
+                  <entry name="ethernet1/3.100">
+                    <sdwan-link-settings>
+                      <upstream-nat>
+                        <enable>no</enable>
+                        <static-ip/>
+                      </upstream-nat>
+                      <enable>no</enable>
+                      <ipv6-enable>no</ipv6-enable>
+                    </sdwan-link-settings>
+                    <ndp-proxy>
+                      <enabled>no</enabled>
+                    </ndp-proxy>
+                    <adjust-tcp-mss>
+                      <enable>no</enable>
+                    </adjust-tcp-mss>
+                    <ip>
+                      <entry name="192.168.8.1/24"/>
+                    </ip>
+                    <tag>100</tag>
+                    <interface-management-profile>SOC</interface-management-profile>
+                  </entry>
+                  <entry name="ethernet1/3.101">
+                    <sdwan-link-settings>
+                      <upstream-nat>
+                        <enable>no</enable>
+                        <static-ip/>
+                      </upstream-nat>
+                      <enable>no</enable>
+                      <ipv6-enable>no</ipv6-enable>
+                    </sdwan-link-settings>
+                    <ndp-proxy>
+                      <enabled>no</enabled>
+                    </ndp-proxy>
+                    <adjust-tcp-mss>
+                      <enable>no</enable>
+                    </adjust-tcp-mss>
+                    <tag>101</tag>
+                    <comment>MGMT</comment>
+                    <ip>
+                      <entry name="172.168.1.1/24"/>
+                    </ip>
+                  </entry>
+                </units>
+              </layer3>
+            </entry>
+            <entry name="ethernet1/4">
+              <layer3>
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <sdwan-link-settings>
+                  <upstream-nat>
+                    <enable>no</enable>
+                    <static-ip/>
+                  </upstream-nat>
+                  <enable>no</enable>
+                  <ipv6-enable>no</ipv6-enable>
+                </sdwan-link-settings>
+                <ip>
+                  <entry name="Techsec LAN"/>
+                </ip>
+                <lldp>
+                  <enable>no</enable>
+                </lldp>
+                <interface-management-profile>LAN Mgmt Profile</interface-management-profile>
+              </layer3>
+              <comment>LAN</comment>
+            </entry>
+            <entry name="ethernet1/7">
+              <layer3>
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <sdwan-link-settings>
+                  <upstream-nat>
+                    <enable>no</enable>
+                    <static-ip/>
+                  </upstream-nat>
+                  <enable>no</enable>
+                  <ipv6-enable>no</ipv6-enable>
+                </sdwan-link-settings>
+                <lldp>
+                  <enable>no</enable>
+                </lldp>
+                <ip>
+                  <entry name="59.152.52.18/29"/>
+                </ip>
+                <interface-management-profile>Blazznet-WAN</interface-management-profile>
+              </layer3>
+              <comment>WAN Test</comment>
+            </entry>
+            <entry name="ethernet1/8">
+              <layer3>
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <sdwan-link-settings>
+                  <upstream-nat>
+                    <enable>no</enable>
+                    <static-ip/>
+                  </upstream-nat>
+                  <enable>no</enable>
+                  <ipv6-enable>no</ipv6-enable>
+                </sdwan-link-settings>
+                <lldp>
+                  <enable>no</enable>
+                </lldp>
+              </layer3>
+              <comment>PCPL to TS LAN</comment>
+            </entry>
+            <entry name="ethernet1/6">
+              <layer3>
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <sdwan-link-settings>
+                  <upstream-nat>
+                    <enable>no</enable>
+                    <static-ip/>
+                  </upstream-nat>
+                  <enable>no</enable>
+                  <ipv6-enable>no</ipv6-enable>
+                </sdwan-link-settings>
+                <lldp>
+                  <enable>no</enable>
+                </lldp>
+              </layer3>
+            </entry>
+          </ethernet>
+          <loopback>
+            <units/>
+          </loopback>
+          <vlan>
+            <units>
+              <entry name="vlan.100">
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <adjust-tcp-mss>
+                  <enable>no</enable>
+                </adjust-tcp-mss>
+                <comment>SOC</comment>
+              </entry>
+              <entry name="vlan.101">
+                <ndp-proxy>
+                  <enabled>no</enabled>
+                </ndp-proxy>
+                <adjust-tcp-mss>
+                  <enable>no</enable>
+                </adjust-tcp-mss>
+                <comment>TS-MGMT</comment>
+              </entry>
+            </units>
+          </vlan>
+          <tunnel>
+            <units>
+              <entry name="tunnel.3">
+                <comment>TS to PCPL tunnel</comment>
+              </entry>
+              <entry name="tunnel.1">
+                <comment>VPN-TUNNEL</comment>
+              </entry>
+            </units>
+          </tunnel>
+        </interface>
+        <vlan>
+          <entry name="SOC-Vlan">
+            <interface/>
+            <virtual-interface>
+              <interface>vlan.100</interface>
+            </virtual-interface>
+          </entry>
+          <entry name="Test">
+            <virtual-interface>
+              <interface>vlan.101</interface>
+            </virtual-interface>
+          </entry>
+        </vlan>
+        <virtual-wire/>
+        <profiles>
+          <monitor-profile>
+            <entry name="default">
+              <interval>3</interval>
+              <threshold>5</threshold>
+              <action>wait-recover</action>
+            </entry>
+          </monitor-profile>
+          <interface-management-profile>
+            <entry name="LAN Mgmt Profile">
+              <http>no</http>
+              <https>yes</https>
+              <ssh>yes</ssh>
+              <ping>yes</ping>
+            </entry>
+            <entry name="Blazznet-WAN">
+              <http>yes</http>
+              <https>yes</https>
+              <snmp>yes</snmp>
+              <ping>yes</ping>
+            </entry>
+            <entry name="SOC">
+              <permitted-ip>
+                <entry name="192.168.8.0/24"/>
+              </permitted-ip>
+              <http>no</http>
+              <https>no</https>
+              <ping>yes</ping>
+              <telnet>no</telnet>
+              <ssh>no</ssh>
+            </entry>
+          </interface-management-profile>
+          <zone-protection-profile>
+            <entry name="UnAuth Access">
+              <flood>
+                <tcp-syn>
+                  <red>
+                    <alarm-rate>10000</alarm-rate>
+                    <activate-rate>10000</activate-rate>
+                    <maximal-rate>40000</maximal-rate>
+                  </red>
+                  <enable>yes</enable>
+                </tcp-syn>
+                <udp>
+                  <red>
+                    <alarm-rate>1000</alarm-rate>
+                    <activate-rate>2000</activate-rate>
+                    <maximal-rate>4000</maximal-rate>
+                  </red>
+                  <enable>yes</enable>
+                </udp>
+                <icmp>
+                  <red>
+                    <alarm-rate>500</alarm-rate>
+                    <activate-rate>1000</activate-rate>
+                    <maximal-rate>2000</maximal-rate>
+                  </red>
+                  <enable>yes</enable>
+                </icmp>
+                <icmpv6>
+                  <red>
+                    <alarm-rate>10000</alarm-rate>
+                    <activate-rate>10000</activate-rate>
+                    <maximal-rate>40000</maximal-rate>
+                  </red>
+                  <enable>yes</enable>
+                </icmpv6>
+                <other-ip>
+                  <red>
+                    <alarm-rate>10000</alarm-rate>
+                    <activate-rate>10000</activate-rate>
+                    <maximal-rate>40000</maximal-rate>
+                  </red>
+                  <enable>no</enable>
+                </other-ip>
+              </flood>
+              <net-inspection>
+                <rule/>
+              </net-inspection>
+            </entry>
+          </zone-protection-profile>
+        </profiles>
+        <ike>
+          <crypto-profiles>
+            <ike-crypto-profiles>
+              <entry name="default">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                  <member>3des</member>
+                </encryption>
+                <hash>
+                  <member>sha1</member>
+                </hash>
+                <dh-group>
+                  <member>group2</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-128">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                </encryption>
+                <hash>
+                  <member>sha256</member>
+                </hash>
+                <dh-group>
+                  <member>group19</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-256">
+                <encryption>
+                  <member>aes-256-cbc</member>
+                </encryption>
+                <hash>
+                  <member>sha384</member>
+                </hash>
+                <dh-group>
+                  <member>group20</member>
+                </dh-group>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="Phase1Proposal">
+                <hash>
+                  <member>sha256</member>
+                  <member>sha384</member>
+                </hash>
+                <dh-group>
+                  <member>group14</member>
+                </dh-group>
+                <encryption>
+                  <member>aes-192-cbc</member>
+                  <member>aes-256-cbc</member>
+                </encryption>
+                <lifetime>
+                  <seconds>43200</seconds>
+                </lifetime>
+              </entry>
+              <entry name="PH1-Checkpoint">
+                <hash>
+                  <member>sha256</member>
+                </hash>
+                <dh-group>
+                  <member>group14</member>
+                </dh-group>
+                <encryption>
+                  <member>aes-256-cbc</member>
+                </encryption>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+              <entry name="PH1-Checkpt">
+                <hash>
+                  <member>sha256</member>
+                </hash>
+                <dh-group>
+                  <member>group14</member>
+                </dh-group>
+                <encryption>
+                  <member>aes-256-cbc</member>
+                </encryption>
+                <lifetime>
+                  <hours>8</hours>
+                </lifetime>
+              </entry>
+            </ike-crypto-profiles>
+            <ipsec-crypto-profiles>
+              <entry name="default">
+                <esp>
+                  <encryption>
+                    <member>aes-128-cbc</member>
+                    <member>3des</member>
+                  </encryption>
+                  <authentication>
+                    <member>sha1</member>
+                  </authentication>
+                </esp>
+                <dh-group>group2</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-128">
+                <esp>
+                  <encryption>
+                    <member>aes-128-gcm</member>
+                  </encryption>
+                  <authentication>
+                    <member>none</member>
+                  </authentication>
+                </esp>
+                <dh-group>group19</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="Suite-B-GCM-256">
+                <esp>
+                  <encryption>
+                    <member>aes-256-gcm</member>
+                  </encryption>
+                  <authentication>
+                    <member>none</member>
+                  </authentication>
+                </esp>
+                <dh-group>group20</dh-group>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+              </entry>
+              <entry name="Phase2Proposal">
+                <esp>
+                  <authentication>
+                    <member>sha256</member>
+                    <member>sha384</member>
+                  </authentication>
+                  <encryption>
+                    <member>aes-192-cbc</member>
+                    <member>aes-256-cbc</member>
+                  </encryption>
+                </esp>
+                <lifetime>
+                  <seconds>3600</seconds>
+                </lifetime>
+                <dh-group>group14</dh-group>
+              </entry>
+              <entry name="PH2-Checkpoint">
+                <esp>
+                  <authentication>
+                    <member>sha256</member>
+                  </authentication>
+                  <encryption>
+                    <member>aes-256-gcm</member>
+                  </encryption>
+                </esp>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+                <dh-group>group14</dh-group>
+              </entry>
+              <entry name="PH2-Checkpt">
+                <esp>
+                  <authentication>
+                    <member>sha256</member>
+                  </authentication>
+                  <encryption>
+                    <member>aes-256-cbc</member>
+                  </encryption>
+                </esp>
+                <lifetime>
+                  <hours>1</hours>
+                </lifetime>
+                <dh-group>group14</dh-group>
+              </entry>
+            </ipsec-crypto-profiles>
+            <global-protect-app-crypto-profiles>
+              <entry name="default">
+                <encryption>
+                  <member>aes-128-cbc</member>
+                </encryption>
+                <authentication>
+                  <member>sha1</member>
+                </authentication>
+              </entry>
+            </global-protect-app-crypto-profiles>
+          </crypto-profiles>
+          <gateway>
+            <entry name="to1006">
+              <authentication>
+                <pre-shared-key>
+                  <key>-AQ==HRV39JO04mPhg0Z4632zoPOSsxI=IrgiUtl0VNPrzgO9BhPc2w==</key>
+                </pre-shared-key>
+              </authentication>
+              <protocol>
+                <ikev2>
+                  <pq-ppk>
+                    <enabled>no</enabled>
+                    <negotiation-mode>preferred</negotiation-mode>
+                  </pq-ppk>
+                  <dpd>
+                    <enable>no</enable>
+                  </dpd>
+                  <ike-crypto-profile>Phase1Proposal</ike-crypto-profile>
+                </ikev2>
+                <ikev1>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                </ikev1>
+                <version>ikev2</version>
+              </protocol>
+              <local-address>
+                <ip>59.152.52.18/29</ip>
+                <interface>ethernet1/7</interface>
+              </local-address>
+              <protocol-common>
+                <nat-traversal>
+                  <enable>yes</enable>
+                </nat-traversal>
+                <fragmentation>
+                  <enable>no</enable>
+                </fragmentation>
+              </protocol-common>
+              <peer-address>
+                <ip>45.64.205.130</ip>
+              </peer-address>
+            </entry>
+            <entry name="GW-Checkpoint">
+              <authentication>
+                <pre-shared-key>
+                  <key>-AQ==xBhqqQ+cNhxpcun7u2ki5XsEe1I=hZLgyMrXquvm0PDjgsNOew==</key>
+                </pre-shared-key>
+              </authentication>
+              <protocol>
+                <ikev2>
+                  <pq-ppk>
+                    <enabled>no</enabled>
+                    <negotiation-mode>preferred</negotiation-mode>
+                  </pq-ppk>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                  <ike-crypto-profile>PH1-Checkpoint</ike-crypto-profile>
+                </ikev2>
+                <ikev1>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                </ikev1>
+                <version>ikev2</version>
+              </protocol>
+              <local-address>
+                <ip>59.152.52.18/29</ip>
+                <interface>ethernet1/7</interface>
+              </local-address>
+              <protocol-common>
+                <nat-traversal>
+                  <enable>no</enable>
+                </nat-traversal>
+                <fragmentation>
+                  <enable>no</enable>
+                </fragmentation>
+              </protocol-common>
+              <peer-address>
+                <ip>Checkpoint_GW</ip>
+              </peer-address>
+            </entry>
+            <entry name="GW_Checkpt">
+              <authentication>
+                <pre-shared-key>
+                  <key>-AQ==h9wtbGAyLTMXYHwsOIK6CPP75XA=NTgHUQQNSCSgISMaS8Yqhw==</key>
+                </pre-shared-key>
+              </authentication>
+              <protocol>
+                <ikev2>
+                  <pq-ppk>
+                    <enabled>no</enabled>
+                    <negotiation-mode>preferred</negotiation-mode>
+                  </pq-ppk>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                </ikev2>
+                <ikev1>
+                  <dpd>
+                    <enable>yes</enable>
+                  </dpd>
+                </ikev1>
+                <version>ikev2</version>
+              </protocol>
+              <local-address>
+                <ip>59.152.52.18/29</ip>
+                <interface>ethernet1/7</interface>
+              </local-address>
+              <protocol-common>
+                <nat-traversal>
+                  <enable>no</enable>
+                </nat-traversal>
+                <fragmentation>
+                  <enable>no</enable>
+                </fragmentation>
+              </protocol-common>
+              <peer-address>
+                <ip>65.20.67.60</ip>
+              </peer-address>
+              <comment>To checkpt new</comment>
+            </entry>
+          </gateway>
+        </ike>
+        <qos>
+          <profile>
+            <entry name="default">
+              <class-bandwidth-type>
+                <mbps>
+                  <class>
+                    <entry name="class1">
+                      <priority>real-time</priority>
+                    </entry>
+                    <entry name="class2">
+                      <priority>high</priority>
+                    </entry>
+                    <entry name="class3">
+                      <priority>high</priority>
+                    </entry>
+                    <entry name="class4">
+                      <priority>medium</priority>
+                    </entry>
+                    <entry name="class5">
+                      <priority>medium</priority>
+                    </entry>
+                    <entry name="class6">
+                      <priority>low</priority>
+                    </entry>
+                    <entry name="class7">
+                      <priority>low</priority>
+                    </entry>
+                    <entry name="class8">
+                      <priority>low</priority>
+                    </entry>
+                  </class>
+                </mbps>
+              </class-bandwidth-type>
+            </entry>
+          </profile>
+        </qos>
+        <virtual-router>
+          <entry name="WAN_GW">
+            <ecmp>
+              <algorithm>
+                <ip-modulo/>
+              </algorithm>
+              <enable>yes</enable>
+            </ecmp>
+            <protocol>
+              <bgp>
+                <routing-options>
+                  <graceful-restart>
+                    <enable>yes</enable>
+                  </graceful-restart>
+                </routing-options>
+                <enable>no</enable>
+              </bgp>
+              <rip>
+                <enable>no</enable>
+              </rip>
+              <ospf>
+                <enable>no</enable>
+              </ospf>
+              <ospfv3>
+                <enable>no</enable>
+              </ospfv3>
+            </protocol>
+            <routing-table>
+              <ip>
+                <static-route>
+                  <entry name="WAN GW">
+                    <nexthop>
+                      <ip-address>WAN Gateway</ip-address>
+                    </nexthop>
+                    <bfd>
+                      <profile>None</profile>
+                    </bfd>
+                    <interface>ethernet1/7</interface>
+                    <metric>1</metric>
+                    <admin-dist>10</admin-dist>
+                    <destination>0.0.0.0/0</destination>
+                    <route-table>
+                      <unicast/>
+                    </route-table>
+                  </entry>
+                  <entry name="Forti">
+                    <bfd>
+                      <profile>None</profile>
+                    </bfd>
+                    <interface>tunnel.3</interface>
+                    <metric>10</metric>
+                    <admin-dist>10</admin-dist>
+                    <destination>192.168.0.0PCPL</destination>
+                    <route-table>
+                      <unicast/>
+                    </route-table>
+                  </entry>
+                  <entry name="PCPL10.24">
+                    <bfd>
+                      <profile>None</profile>
+                    </bfd>
+                    <interface>tunnel.3</interface>
+                    <metric>10</metric>
+                    <admin-dist>10</admin-dist>
+                    <destination>10 SERIES</destination>
+                    <route-table>
+                      <unicast/>
+                    </route-table>
+                  </entry>
+                  <entry name="PCPL_4.0">
+                    <bfd>
+                      <profile>None</profile>
+                    </bfd>
+                    <interface>tunnel.3</interface>
+                    <metric>10</metric>
+                    <admin-dist>10</admin-dist>
+                    <destination>Santacruz FW</destination>
+                    <route-table>
+                      <unicast/>
+                    </route-table>
+                  </entry>
+                </static-route>
+              </ip>
+            </routing-table>
+            <interface>
+              <member>ethernet1/3.100</member>
+              <member>ethernet1/3.101</member>
+              <member>ethernet1/4</member>
+              <member>ethernet1/7</member>
+              <member>tunnel.1</member>
+              <member>tunnel.3</member>
+              <member>vlan.100</member>
+            </interface>
+          </entry>
+          <entry name="techsec-pcpl-bgp">
+            <protocol>
+              <bgp>
+                <router-id>10.10.5.3</router-id>
+                <local-as>1010</local-as>
+                <enable>yes</enable>
+                <routing-options>
+                  <graceful-restart>
+                    <enable>yes</enable>
+                  </graceful-restart>
+                </routing-options>
+                <ecmp-multi-as>yes</ecmp-multi-as>
+                <install-route>no</install-route>
+              </bgp>
+              <rip>
+                <enable>no</enable>
+              </rip>
+              <ospf>
+                <enable>no</enable>
+              </ospf>
+              <ospfv3>
+                <enable>no</enable>
+              </ospfv3>
+            </protocol>
+            <ecmp>
+              <algorithm>
+                <ip-modulo/>
+              </algorithm>
+            </ecmp>
+            <interface>
+              <member>ethernet1/8</member>
+            </interface>
+          </entry>
+        </virtual-router>
+        <dhcp>
+          <interface>
+            <entry name="ethernet1/4">
+              <server>
+                <option>
+                  <dns>
+                    <primary>8.8.8.8</primary>
+                    <secondary>192.168.9.213</secondary>
+                  </dns>
+                  <lease>
+                    <timeout>1440</timeout>
+                  </lease>
+                  <gateway>192.168.9.1</gateway>
+                  <subnet-mask>255.255.255.0</subnet-mask>
+                </option>
+                <ip-pool>
+                  <member>192.168.9.50-192.168.9.150</member>
+                </ip-pool>
+                <mode>auto</mode>
+                <reserved>
+                  <entry name="192.168.9.200">
+                    <mac>bc:24:11:a3:d9:d2</mac>
+                  </entry>
+                </reserved>
+              </server>
+            </entry>
+            <entry name="ethernet1/3.100">
+              <server>
+                <option>
+                  <lease>
+                    <unlimited/>
+                  </lease>
+                  <dns>
+                    <primary>8.8.8.8</primary>
+                    <secondary>4.2.2.2</secondary>
+                  </dns>
+                  <gateway>192.168.8.1</gateway>
+                </option>
+                <ip-pool>
+                  <member>192.168.8.2-192.168.8.200</member>
+                </ip-pool>
+                <mode>auto</mode>
+                <reserved>
+                  <entry name="192.168.8.55">
+                    <mac>74:04:F1:F2:7A:01</mac>
+                  </entry>
+                </reserved>
+              </server>
+            </entry>
+            <entry name="ethernet1/3.101">
+              <server>
+                <option>
+                  <dns>
+                    <primary>8.8.8.8</primary>
+                    <secondary>4.2.2.2</secondary>
+                  </dns>
+                  <lease>
+                    <unlimited/>
+                  </lease>
+                  <gateway>172.168.1.1</gateway>
+                </option>
+                <ip-pool>
+                  <member>172.168.1.2-172.168.1.200</member>
+                </ip-pool>
+                <mode>auto</mode>
+              </server>
+            </entry>
+          </interface>
+        </dhcp>
+        <tunnel>
+          <ipsec>
+            <entry name="Fortigate">
+              <auto-key>
+                <ike-gateway>
+                  <entry name="to1006"/>
+                </ike-gateway>
+                <proxy-id>
+                  <entry name="IPSec">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>192.168.9.0/24</local>
+                    <remote>192.168.0.0/23</remote>
+                  </entry>
+                  <entry name="IPSec_10">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>192.168.9.0/24</local>
+                    <remote>192.168.10.0/24</remote>
+                  </entry>
+                  <entry name="IPsec_4">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>192.168.9.0/24</local>
+                    <remote>192.168.4.0/24</remote>
+                  </entry>
+                  <entry name="Ipsec">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>172.168.1.0/24</local>
+                    <remote>192.168.1.0/23</remote>
+                  </entry>
+                  <entry name="SOC">
+                    <protocol>
+                      <any/>
+                    </protocol>
+                    <local>192.168.8.0/24</local>
+                    <remote>192.168.0.0/23</remote>
+                  </entry>
+                </proxy-id>
+                <ipsec-crypto-profile>Phase2Proposal</ipsec-crypto-profile>
+              </auto-key>
+              <tunnel-monitor>
+                <enable>no</enable>
+              </tunnel-monitor>
+              <tunnel-interface>tunnel.3</tunnel-interface>
+              <disabled>no</disabled>
+            </entry>
+          </ipsec>
+          <global-protect-gateway>
+            <entry name="GP-GATEWAY-N">
+              <local-address>
+                <ip>
+                  <ipv4>59.152.52.18/29</ipv4>
+                </ip>
+                <interface>ethernet1/7</interface>
+                <ip-address-family>ipv4</ip-address-family>
+              </local-address>
+              <client>
+                <exclude-video-traffic>
+                  <applications/>
+                  <enabled>no</enabled>
+                </exclude-video-traffic>
+                <dns-server>
+                  <primary>8.8.8.8</primary>
+                  <secondary>4.2.2.2</secondary>
+                </dns-server>
+              </client>
+              <ipsec>
+                <third-party-client>
+                  <enable>no</enable>
+                </third-party-client>
+              </ipsec>
+              <ip-pool/>
+              <tunnel-interface>tunnel.1</tunnel-interface>
+            </entry>
+          </global-protect-gateway>
+        </tunnel>
+      </network>
+      <deviceconfig>
+        <system>
+          <ip-address>192.168.1.1</ip-address>
+          <netmask>255.255.255.0</netmask>
+          <update-server>updates.paloaltonetworks.com</update-server>
+          <update-schedule>
+            <threats>
+              <recurring>
+                <weekly>
+                  <day-of-week>wednesday</day-of-week>
+                  <at>01:02</at>
+                  <action>download-and-install</action>
+                </weekly>
+              </recurring>
+            </threats>
+            <anti-virus>
+              <recurring>
+                <weekly>
+                  <at>01:15</at>
+                  <day-of-week>sunday</day-of-week>
+                  <action>download-and-install</action>
+                </weekly>
+              </recurring>
+            </anti-virus>
+          </update-schedule>
+          <timezone>Asia/Calcutta</timezone>
+          <service>
+            <disable-telnet>yes</disable-telnet>
+            <disable-http>yes</disable-http>
+          </service>
+          <hostname>Techsec_FW</hostname>
+          <device-telemetry>
+            <device-health-performance>yes</device-health-performance>
+            <product-usage>yes</product-usage>
+            <threat-prevention>yes</threat-prevention>
+            <region>Americas</region>
+          </device-telemetry>
+          <login-banner>This is a private system which may be accessed and used for authorized business purposes only.
+
+THERE IS NO RIGHT OF PRIVACY FOR ANY PERSON ACCESSING OR USING THIS SYSTEM.</login-banner>
+          <dns-setting>
+            <servers>
+              <primary>8.8.8.8</primary>
+              <secondary>4.2.2.2</secondary>
+            </servers>
+          </dns-setting>
+          <route>
+            <service>
+              <entry name="adem">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="autofocus">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="crl-status">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="data-services">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="ddns">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="deployments">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="dns">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="edl-updates">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="email">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="http">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="iot">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="kerberos">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="ldap">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="mdm">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="mfa">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="netflow">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="ntp">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="paloalto-networks-services">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="panorama">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="proxy">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="radius">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="scep">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="snmp">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="syslog">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="tacplus">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="uid-agent">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="url-updates">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="vmmonitor">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="wildfire-private">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+              <entry name="ztp">
+                <source>
+                  <address>Techsec LAN</address>
+                  <interface>ethernet1/4</interface>
+                </source>
+              </entry>
+            </service>
+          </route>
+          <default-gateway>192.168.1.1</default-gateway>
+          <snmp-setting>
+            <access-setting>
+              <version>
+                <v2c>
+                  <snmp-community-string>Techsec</snmp-community-string>
+                </v2c>
+              </version>
+            </access-setting>
+            <snmp-system>
+              <location>207.148.100.229</location>
+            </snmp-system>
+          </snmp-setting>
+          <locale>en</locale>
+          <ssl-tls-service-profile>TLSv1.3_Default</ssl-tls-service-profile>
+        </system>
+        <setting>
+          <config>
+            <rematch>yes</rematch>
+          </config>
+          <management>
+            <hostname-type-in-syslog>FQDN</hostname-type-in-syslog>
+            <secure-conn-client>
+              <certificate-type>
+                <local>
+                  <certificate>fw-mgmt-cert</certificate>
+                </local>
+              </certificate-type>
+            </secure-conn-client>
+            <admin-lockout>
+              <failed-attempts>5</failed-attempts>
+              <lockout-time>10</lockout-time>
+            </admin-lockout>
+          </management>
+        </setting>
+      </deviceconfig>
+      <vsys>
+        <entry name="vsys1">
+          <application/>
+          <application-group/>
+          <zone>
+            <entry name="trust">
+              <network>
+                <layer3>
+                  <member>ethernet1/4</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="untrust">
+              <network>
+                <layer3>
+                  <member>ethernet1/7</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="PCPL_Tunnel">
+              <network>
+                <layer3>
+                  <member>tunnel.3</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="VPN-ZONE">
+              <network>
+                <layer3>
+                  <member>tunnel.1</member>
+                </layer3>
+              </network>
+              <enable-user-identification>yes</enable-user-identification>
+            </entry>
+            <entry name="Trunk-Vlan">
+              <network>
+                <layer2/>
+              </network>
+            </entry>
+            <entry name="SOC">
+              <network>
+                <layer3>
+                  <member>ethernet1/3.100</member>
+                  <member>vlan.100</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="to_Checkpoint">
+              <network>
+                <layer3/>
+              </network>
+            </entry>
+            <entry name="TS-MGMT">
+              <network>
+                <layer3>
+                  <member>ethernet1/3.101</member>
+                  <member>vlan.101</member>
+                </layer3>
+              </network>
+            </entry>
+          </zone>
+          <service>
+            <entry name="NAS">
+              <protocol>
+                <tcp>
+                  <source-port>1-65535</source-port>
+                  <port>1-65535</port>
+                  <override>
+                    <no/>
+                  </override>
+                </tcp>
+              </protocol>
+              <description>NAS</description>
+            </entry>
+            <entry name="ESSL">
+              <protocol>
+                <tcp>
+                  <port>4370</port>
+                  <override>
+                    <no/>
+                  </override>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="TCP_3201">
+              <protocol>
+                <tcp>
+                  <port>3201</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="8000">
+              <protocol>
+                <tcp>
+                  <port>8000</port>
+                  <override>
+                    <no/>
+                  </override>
+                </tcp>
+              </protocol>
+            </entry>
+          </service>
+          <service-group/>
+          <schedule/>
+          <rulebase>
+            <security>
+              <rules>
+                <entry name="Allow_PC_Bypass" uuid="fbf48cb7-5531-4b1f-a7d7-aea89ef100b1">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>trust</member>
+                  </from>
+                  <source>
+                    <member>Whitelist-IP</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <description>These PCs are used for testing for VAPT, Sentinelone testing, VAPT tools etc</description>
+                  <log-setting>Wazuh_Syslog</log-setting>
+                </entry>
+                <entry name="Block Malicious IPs" uuid="eea6de16-7f00-42f9-9275-84a8b0a9271f">
+                  <to>
+                    <member>trust</member>
+                  </to>
+                  <from>
+                    <member>untrust</member>
+                  </from>
+                  <source>
+                    <member>Blocklist_IPs</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>service-https</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>deny</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <log-setting>Wazuh_Syslog</log-setting>
+                  <disabled>no</disabled>
+                </entry>
+                <entry name="Internet to MISP and ToolBoard" uuid="3f2a92e9-3da2-4bcb-ac2b-78c93f2b76c4">
+                  <to>
+                    <member>trust</member>
+                  </to>
+                  <from>
+                    <member>untrust</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>59.152.52.19</member>
+                    <member>59.152.52.20</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>8000</member>
+                    <member>service-http</member>
+                    <member>service-https</member>
+                  </service>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>yes</log-start>
+                  <log-end>yes</log-end>
+                  <disabled>no</disabled>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                </entry>
+                <entry name="Kali-Allow" uuid="c9cd6626-0544-4c7c-8a4b-0fe0b755cf75">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>192.168.8.55</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <profile-setting>
+                    <profiles>
+                      <url-filtering>
+                        <member>Kali-Allow</member>
+                      </url-filtering>
+                    </profiles>
+                  </profile-setting>
+                </entry>
+                <entry name="rule1" uuid="8e1d7172-2c5f-4fc3-ae53-80416f2bf4ca">
+                  <from>
+                    <member>trust</member>
+                  </from>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <action>allow</action>
+                  <log-end>yes</log-end>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <log-start>no</log-start>
+                  <profile-setting>
+                    <profiles>
+                      <url-filtering>
+                        <member>URL_Filtering</member>
+                      </url-filtering>
+                      <virus>
+                        <member>default</member>
+                      </virus>
+                      <vulnerability>
+                        <member>default</member>
+                      </vulnerability>
+                      <spyware>
+                        <member>default</member>
+                      </spyware>
+                    </profiles>
+                  </profile-setting>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="Techsec_TO_192.168.8.20-Printer" uuid="95ed431e-315d-4399-b4e8-ffca236f8bbb">
+                  <to>
+                    <member>SOC</member>
+                  </to>
+                  <from>
+                    <member>trust</member>
+                  </from>
+                  <source>
+                    <member>Techsec LAN</member>
+                  </source>
+                  <destination>
+                    <member>192.168.8.20-Printer</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                </entry>
+                <entry name="SOC-WAN" uuid="3514b4e4-a011-4610-b975-cd725421f4ce">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>SOC-LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <profile-setting>
+                    <profiles>
+                      <file-blocking>
+                        <member>basic file blocking</member>
+                      </file-blocking>
+                      <virus>
+                        <member>default</member>
+                      </virus>
+                      <vulnerability>
+                        <member>default</member>
+                      </vulnerability>
+                    </profiles>
+                  </profile-setting>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="SOC-WAN-For Kali" uuid="cd200dda-d13c-4aa7-8619-be9e787fc873">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>SOC-LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <profile-setting>
+                    <profiles>
+                      <file-blocking>
+                        <member>basic file blocking</member>
+                      </file-blocking>
+                      <virus>
+                        <member>default</member>
+                      </virus>
+                      <vulnerability>
+                        <member>default</member>
+                      </vulnerability>
+                      <url-filtering>
+                        <member>Kali-Allow</member>
+                      </url-filtering>
+                    </profiles>
+                  </profile-setting>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="TS-MGMT_TO_ALL" uuid="96bd9dcd-e286-4c5c-a969-66b0a5e11dea">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>TS-MGMT</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                </entry>
+                <entry name="SOC_TO_PCPL-192.168.0.252" uuid="9e3889cb-3103-4f50-8884-5e2a72b2cbcc">
+                  <to>
+                    <member>PCPL_Tunnel</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>SOC-LAN</member>
+                  </source>
+                  <destination>
+                    <member>192.168.0.252_PCPL_Zabbix</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                </entry>
+                <entry name="TS-MGMT_TO_TECHSEC_LAN" uuid="758ca11a-e456-48f6-b5a7-2c038a2eb647">
+                  <to>
+                    <member>trust</member>
+                    <member>TS-MGMT</member>
+                  </to>
+                  <from>
+                    <member>TS-MGMT</member>
+                    <member>trust</member>
+                  </from>
+                  <source>
+                    <member>172.168.1.0_TS-MGMT</member>
+                    <member>Techsec LAN</member>
+                  </source>
+                  <destination>
+                    <member>Techsec LAN</member>
+                    <member>172.168.1.0_TS-MGMT</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                </entry>
+                <entry name="SOC-to-TS_LAN" uuid="9ea52e27-099a-4cdf-9341-4b02910891bf">
+                  <to>
+                    <member>trust</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>SOC-LAN</member>
+                  </source>
+                  <destination>
+                    <member>192.168.9.132 - CISO</member>
+                    <member>Add_ON_Server</member>
+                    <member>SERVER</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <disabled>no</disabled>
+                  <profile-setting>
+                    <profiles>
+                      <url-filtering>
+                        <member>URL_Filtering</member>
+                      </url-filtering>
+                      <virus>
+                        <member>default</member>
+                      </virus>
+                      <spyware>
+                        <member>default</member>
+                      </spyware>
+                      <vulnerability>
+                        <member>default</member>
+                      </vulnerability>
+                    </profiles>
+                  </profile-setting>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="TS_PCPL" uuid="ae28814b-9cdb-4284-9a03-86c7c58b9491">
+                  <to>
+                    <member>PCPL_Tunnel</member>
+                  </to>
+                  <from>
+                    <member>trust</member>
+                    <member>TS-MGMT</member>
+                  </from>
+                  <source>
+                    <member>172.168.1.0_TS-MGMT</member>
+                    <member>Techsec LAN</member>
+                  </source>
+                  <destination>
+                    <member>192.168.0.0PCPL</member>
+                    <member>192.168.10.0/24</member>
+                    <member>Santacruz FW</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="PCPL_TS" uuid="a8657094-9b1a-4f1d-8b1a-1b257aef44ed">
+                  <to>
+                    <member>trust</member>
+                    <member>TS-MGMT</member>
+                  </to>
+                  <from>
+                    <member>PCPL_Tunnel</member>
+                  </from>
+                  <source>
+                    <member>192.168.0.0PCPL</member>
+                    <member>192.168.10.0/24</member>
+                    <member>Santacruz FW</member>
+                  </source>
+                  <destination>
+                    <member>172.168.1.0_TS-MGMT</member>
+                    <member>Techsec LAN</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+                <entry name="VPN-Policy" uuid="4804b510-add1-4a09-80b1-8959d7ed5284">
+                  <to>
+                    <member>trust</member>
+                  </to>
+                  <from>
+                    <member>VPN-ZONE</member>
+                  </from>
+                  <source>
+                    <member>VPN-Pool</member>
+                  </source>
+                  <destination>
+                    <member>Techsec LAN</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>yes</log-start>
+                  <log-end>no</log-end>
+                  <rule-type>universal</rule-type>
+                </entry>
+                <entry name="VPN-Policy-INTERNET" uuid="1c19d0ca-43fd-4d73-9054-23891fcfc106">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>VPN-ZONE</member>
+                  </from>
+                  <source>
+                    <member>VPN-Pool</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <rule-type>universal</rule-type>
+                </entry>
+                <entry name="PCPL Access" uuid="7e2ee51b-635b-4897-9f34-d79a19fce2df">
+                  <to>
+                    <member>PCPL_Tunnel</member>
+                  </to>
+                  <from>
+                    <member>trust</member>
+                  </from>
+                  <source>
+                    <member>10 SERIES</member>
+                    <member>Techsec LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <disabled>yes</disabled>
+                </entry>
+                <entry name="GP-Portal-WAN" uuid="6355c16c-a189-459e-ad06-9d8ee7cc3756">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>untrust</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>59.152.52.18</member>
+                    <member>VPN-Domain</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <category>
+                    <member>any</member>
+                  </category>
+                  <application>
+                    <member>ssl</member>
+                    <member>web-browsing</member>
+                  </application>
+                  <service>
+                    <member>NAS</member>
+                    <member>service-http</member>
+                    <member>service-https</member>
+                  </service>
+                  <source-hip>
+                    <member>any</member>
+                  </source-hip>
+                  <destination-hip>
+                    <member>any</member>
+                  </destination-hip>
+                  <action>allow</action>
+                  <log-start>no</log-start>
+                  <log-end>yes</log-end>
+                  <rule-type>universal</rule-type>
+                  <profile-setting>
+                    <profiles>
+                      <vulnerability>
+                        <member>strict</member>
+                      </vulnerability>
+                    </profiles>
+                  </profile-setting>
+                </entry>
+              </rules>
+            </security>
+            <nat>
+              <rules>
+                <entry name="MISP" uuid="5ce09485-4d21-480d-a218-2f87ad119f5e">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>untrust</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>59.152.52.20</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>ethernet1/7</to-interface>
+                  <disabled>no</disabled>
+                  <destination-translation>
+                    <translated-address>WAZUH</translated-address>
+                  </destination-translation>
+                </entry>
+                <entry name="ToolBoard" uuid="c915a5ec-c5a0-4d22-ba44-b15445d8fa58">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>untrust</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>59.152.52.19</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>ethernet1/7</to-interface>
+                  <disabled>no</disabled>
+                  <destination-translation>
+                    <translated-address>ToolBoard_192.168.9.209</translated-address>
+                    <translated-port>8000</translated-port>
+                  </destination-translation>
+                </entry>
+                <entry name="SOC-LAN to WAN" uuid="22f431db-b41c-4282-8954-13080fa51153">
+                  <source-translation>
+                    <dynamic-ip-and-port>
+                      <interface-address>
+                        <interface>ethernet1/7</interface>
+                        <ip>59.152.52.18/29</ip>
+                      </interface-address>
+                    </dynamic-ip-and-port>
+                  </source-translation>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>SOC</member>
+                  </from>
+                  <source>
+                    <member>SOC-LAN</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>ethernet1/7</to-interface>
+                </entry>
+                <entry name="TS-MGMT_LAN to WAN" uuid="e3ffe0ea-f77c-4238-ba84-0ab8c782e7aa">
+                  <source-translation>
+                    <dynamic-ip-and-port>
+                      <interface-address>
+                        <interface>ethernet1/7</interface>
+                        <ip>59.152.52.18/29</ip>
+                      </interface-address>
+                    </dynamic-ip-and-port>
+                  </source-translation>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>TS-MGMT</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>ethernet1/7</to-interface>
+                  <disabled>no</disabled>
+                </entry>
+                <entry name="VPN to WAN" uuid="36e00503-cdf5-46da-a7a2-911fb1a8ae31">
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>VPN-ZONE</member>
+                  </from>
+                  <source>
+                    <member>VPN-Pool</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>any</to-interface>
+                  <source-translation>
+                    <dynamic-ip-and-port>
+                      <interface-address>
+                        <ip>59.152.52.18/29</ip>
+                        <interface>ethernet1/7</interface>
+                      </interface-address>
+                    </dynamic-ip-and-port>
+                  </source-translation>
+                  <disabled>no</disabled>
+                </entry>
+                <entry name="LAN to WAN" uuid="e6e0610a-0d32-43cd-bf5b-bf6d0da0eed6">
+                  <source-translation>
+                    <dynamic-ip-and-port>
+                      <interface-address>
+                        <interface>ethernet1/7</interface>
+                        <ip>59.152.52.18/29</ip>
+                      </interface-address>
+                    </dynamic-ip-and-port>
+                  </source-translation>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <from>
+                    <member>trust</member>
+                  </from>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>any</service>
+                  <to-interface>ethernet1/7</to-interface>
+                </entry>
+              </rules>
+            </nat>
+            <dos>
+              <rules>
+                <entry name="Dos" uuid="2c4a8da4-b087-4024-a50a-15abbe058e46">
+                  <from>
+                    <zone>
+                      <member>untrust</member>
+                    </zone>
+                  </from>
+                  <to>
+                    <zone>
+                      <member>multicast</member>
+                    </zone>
+                  </to>
+                  <protection>
+                    <classified>
+                      <classification-criteria>
+                        <address>source-ip-only</address>
+                      </classification-criteria>
+                      <profile>UnAuth Access</profile>
+                    </classified>
+                  </protection>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <source-user>
+                    <member>any</member>
+                  </source-user>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <action>
+                    <deny/>
+                  </action>
+                  <log-setting>toSyslog</log-setting>
+                </entry>
+              </rules>
+            </dos>
+          </rulebase>
+          <import>
+            <network>
+              <interface>
+                <member>ethernet1/3</member>
+                <member>ethernet1/4</member>
+                <member>ethernet1/7</member>
+                <member>ethernet1/8</member>
+                <member>tunnel.3</member>
+                <member>tunnel.1</member>
+                <member>ethernet1/3.100</member>
+                <member>vlan.100</member>
+                <member>ethernet1/3.101</member>
+                <member>vlan.101</member>
+                <member>ethernet1/6</member>
+              </interface>
+            </network>
+          </import>
+          <address>
+            <entry name="ANY">
+              <ip-netmask>0.0.0.0</ip-netmask>
+            </entry>
+            <entry name="WAN Gateway">
+              <ip-netmask>59.152.52.17</ip-netmask>
+            </entry>
+            <entry name="59.152.52.19">
+              <ip-netmask>59.152.52.19</ip-netmask>
+              <description>59.152.52.19</description>
+            </entry>
+            <entry name="Techsec LAN">
+              <ip-netmask>192.168.9.1/24</ip-netmask>
+              <description>TS LAN to be run on this network</description>
+            </entry>
+            <entry name="PCPl to TS LAN connectivity">
+              <ip-netmask>192.168.0.0/23</ip-netmask>
+            </entry>
+            <entry name="10.10.1.12">
+              <ip-netmask>10.10.1.12/32</ip-netmask>
+            </entry>
+            <entry name="PCPL LAN1">
+              <ip-netmask>192.168.1.0/24</ip-netmask>
+            </entry>
+            <entry name="10.10.1.2">
+              <ip-netmask>10.10.1.2/30</ip-netmask>
+            </entry>
+            <entry name="PCPL GW internal4">
+              <ip-netmask>10.10.1.6/30</ip-netmask>
+            </entry>
+            <entry name="PCPL_POOL">
+              <ip-netmask>192.168.0.0/23</ip-netmask>
+            </entry>
+            <entry name="10.10.1.4">
+              <ip-netmask>10.10.1.4/30</ip-netmask>
+            </entry>
+            <entry name="192.168.0.0PCPL">
+              <ip-netmask>192.168.0.0/23</ip-netmask>
+            </entry>
+            <entry name="10.10.1.1">
+              <ip-netmask>10.10.1.1</ip-netmask>
+            </entry>
+            <entry name="TS_WAN">
+              <ip-netmask>59.152.52.18/29</ip-netmask>
+            </entry>
+            <entry name="45.64.205.130">
+              <ip-netmask>45.64.205.130</ip-netmask>
+            </entry>
+            <entry name="45.64.205.128">
+              <ip-netmask>45.64.205.128</ip-netmask>
+            </entry>
+            <entry name="pcpl">
+              <ip-netmask>10.10.5.2</ip-netmask>
+            </entry>
+            <entry name="10 SERIES">
+              <ip-netmask>192.168.10.0/24</ip-netmask>
+              <description>10 SERIES</description>
+            </entry>
+            <entry name="PCPL 192.168.10.1">
+              <ip-netmask>192.168.10.1</ip-netmask>
+            </entry>
+            <entry name="Santacruz FW">
+              <ip-netmask>192.168.4.0/24</ip-netmask>
+            </entry>
+            <entry name="Bypass_PC">
+              <ip-range>192.168.9.161-192.168.9.163</ip-range>
+              <description>VAPT PCs</description>
+            </entry>
+            <entry name="Whitelist-IP">
+              <ip-range>192.168.9.203-192.168.9.210</ip-range>
+            </entry>
+            <entry name="SERVER">
+              <ip-range>192.168.9.201-192.168.9.210</ip-range>
+            </entry>
+            <entry name="VPN-Pool">
+              <ip-netmask>10.31.32.0/24</ip-netmask>
+            </entry>
+            <entry name="VPN-Domain">
+              <fqdn>vpn.techsecdigital.com</fqdn>
+            </entry>
+            <entry name="SOC-LAN">
+              <ip-netmask>192.168.8.0/24</ip-netmask>
+            </entry>
+            <entry name="TJSB-NMS">
+              <ip-netmask>3.111.26.142</ip-netmask>
+            </entry>
+            <entry name="Eve-ng">
+              <ip-netmask>192.168.9.78</ip-netmask>
+            </entry>
+            <entry name="Gateway-PA">
+              <ip-netmask>192.168.9.1</ip-netmask>
+            </entry>
+            <entry name="PCPL_NMS">
+              <ip-netmask>192.168.0.252</ip-netmask>
+            </entry>
+            <entry name="Checkpoint_GW">
+              <ip-netmask>172.105.252.194</ip-netmask>
+              <description>Testing_ZTNA</description>
+            </entry>
+            <entry name="192.168.9.203">
+              <ip-netmask>192.168.9.203</ip-netmask>
+              <description>MICP</description>
+            </entry>
+            <entry name="59.152.52.20">
+              <ip-netmask>59.152.52.20</ip-netmask>
+              <tag>
+                <member>Blazznet_ISP</member>
+              </tag>
+            </entry>
+            <entry name="Checkpoint SASE Add">
+              <ip-netmask>10.10.10.0/24</ip-netmask>
+            </entry>
+            <entry name="192.168.9.249-Proxmox">
+              <ip-netmask>192.168.9.249</ip-netmask>
+            </entry>
+            <entry name="192.168.9.212-ELK">
+              <ip-netmask>192.168.9.212</ip-netmask>
+            </entry>
+            <entry name="192.168.9.211-ELK Stack">
+              <ip-netmask>192.168.9.211</ip-netmask>
+            </entry>
+            <entry name="65.20.67.60">
+              <ip-netmask>65.20.67.60</ip-netmask>
+              <description>Checkpt-new tunnel IP</description>
+            </entry>
+            <entry name="10.255.0.0">
+              <ip-netmask>10.255.0.0/16</ip-netmask>
+            </entry>
+            <entry name="172.168.1.0_TS-MGMT">
+              <ip-netmask>172.168.1.0/24</ip-netmask>
+              <description>TS-MGMT</description>
+            </entry>
+            <entry name="192.168.8.20-Printer">
+              <ip-netmask>192.168.8.20</ip-netmask>
+            </entry>
+            <entry name="192.168.0.252_PCPL_Zabbix">
+              <ip-netmask>192.168.0.252</ip-netmask>
+            </entry>
+            <entry name="WAZUH">
+              <ip-netmask>192.168.9.207</ip-netmask>
+            </entry>
+            <entry name="TEST">
+              <ip-netmask>192.168.9.134</ip-netmask>
+            </entry>
+            <entry name="Block_Malicious_IP">
+              <ip-netmask>223.86.121.221</ip-netmask>
+            </entry>
+            <entry name="87.251.64.149">
+              <ip-netmask>87.251.64.149</ip-netmask>
+              <description>Wazuh Block - Karan - SSH Brute Force Attempted</description>
+            </entry>
+            <entry name="192.168.8.55">
+              <ip-netmask>192.168.8.55</ip-netmask>
+              <description>Kali Allow for VAPT to  This Laptop </description>
+            </entry>
+            <entry name="192.168.9.132 - CISO">
+              <ip-netmask>192.168.9.132</ip-netmask>
+            </entry>
+            <entry name="CISO1">
+              <ip-netmask>192.168.9.112</ip-netmask>
+            </entry>
+            <entry name="ToolBoard_192.168.9.209">
+              <ip-netmask>192.168.9.209</ip-netmask>
+            </entry>
+          </address>
+          <profiles>
+            <url-filtering>
+              <entry name="URL_Filtering">
+                <credential-enforcement>
+                  <mode>
+                    <disabled/>
+                  </mode>
+                  <log-severity>medium</log-severity>
+                  <allow>
+                    <member>URL_Allow</member>
+                  </allow>
+                  <alert>
+                    <member>medium-risk</member>
+                    <member>society</member>
+                    <member>unknown</member>
+                  </alert>
+                  <block>
+                    <member>Kali- Allow</member>
+                    <member>abortion</member>
+                    <member>abused-drugs</member>
+                    <member>adult</member>
+                    <member>AI-meeting-assistant</member>
+                    <member>alcohol-and-tobacco</member>
+                    <member>auctions</member>
+                    <member>browser-runtime-attack</member>
+                    <member>command-and-control</member>
+                    <member>compromised-website</member>
+                    <member>copyright-infringement</member>
+                    <member>cryptocurrency</member>
+                    <member>dating</member>
+                    <member>educational-institutions</member>
+                    <member>entertainment-and-arts</member>
+                    <member>extremism</member>
+                    <member>gambling</member>
+                    <member>games</member>
+                    <member>grayware</member>
+                    <member>hacking</member>
+                    <member>health-and-medicine</member>
+                    <member>high-risk</member>
+                    <member>hunting-and-fishing</member>
+                    <member>insufficient-content</member>
+                    <member>malware</member>
+                    <member>marijuana</member>
+                    <member>military</member>
+                    <member>nudity</member>
+                    <member>parked</member>
+                    <member>philosophy-and-political-advocacy</member>
+                    <member>phishing</member>
+                    <member>private-ip-addresses</member>
+                    <member>proxy-avoidance-and-anonymizers</member>
+                    <member>questionable</member>
+                    <member>ransomware</member>
+                    <member>real-estate</member>
+                    <member>religion</member>
+                    <member>scanning-activity</member>
+                    <member>sex-education</member>
+                    <member>shareware-and-freeware</member>
+                    <member>stock-advice-and-tools</member>
+                    <member>swimsuits-and-intimate-apparel</member>
+                    <member>weapons</member>
+                  </block>
+                </credential-enforcement>
+                <description>TS</description>
+                <allow>
+                  <member>URL_Allow</member>
+                </allow>
+                <alert>
+                  <member>low-risk</member>
+                  <member>proxy-avoidance-and-anonymizers</member>
+                  <member>social-networking</member>
+                  <member>streaming-media</member>
+                  <member>unknown</member>
+                </alert>
+                <block>
+                  <member>Kali- Allow</member>
+                  <member>abortion</member>
+                  <member>abused-drugs</member>
+                  <member>adult</member>
+                  <member>AI-meeting-assistant</member>
+                  <member>alcohol-and-tobacco</member>
+                  <member>browser-runtime-attack</member>
+                  <member>command-and-control</member>
+                  <member>compromised-website</member>
+                  <member>copyright-infringement</member>
+                  <member>cryptocurrency</member>
+                  <member>dating</member>
+                  <member>extremism</member>
+                  <member>gambling</member>
+                  <member>games</member>
+                  <member>grayware</member>
+                  <member>hacking</member>
+                  <member>malware</member>
+                  <member>marijuana</member>
+                  <member>military</member>
+                  <member>nudity</member>
+                  <member>philosophy-and-political-advocacy</member>
+                  <member>phishing</member>
+                  <member>questionable</member>
+                  <member>ransomware</member>
+                  <member>real-estate</member>
+                  <member>religion</member>
+                  <member>scanning-activity</member>
+                  <member>sex-education</member>
+                  <member>stock-advice-and-tools</member>
+                  <member>swimsuits-and-intimate-apparel</member>
+                  <member>weapons</member>
+                </block>
+              </entry>
+              <entry name="Kali-Allow">
+                <credential-enforcement>
+                  <mode>
+                    <disabled/>
+                  </mode>
+                  <log-severity>medium</log-severity>
+                  <allow>
+                    <member>Kali- Allow</member>
+                    <member>URL_Allow</member>
+                  </allow>
+                  <alert>
+                    <member>medium-risk</member>
+                    <member>society</member>
+                    <member>unknown</member>
+                  </alert>
+                  <block>
+                    <member>abortion</member>
+                    <member>abused-drugs</member>
+                    <member>adult</member>
+                    <member>AI-meeting-assistant</member>
+                    <member>alcohol-and-tobacco</member>
+                    <member>auctions</member>
+                    <member>browser-runtime-attack</member>
+                    <member>command-and-control</member>
+                    <member>compromised-website</member>
+                    <member>copyright-infringement</member>
+                    <member>cryptocurrency</member>
+                    <member>dating</member>
+                    <member>educational-institutions</member>
+                    <member>entertainment-and-arts</member>
+                    <member>extremism</member>
+                    <member>gambling</member>
+                    <member>games</member>
+                    <member>grayware</member>
+                    <member>hacking</member>
+                    <member>health-and-medicine</member>
+                    <member>high-risk</member>
+                    <member>hunting-and-fishing</member>
+                    <member>insufficient-content</member>
+                    <member>malware</member>
+                    <member>marijuana</member>
+                    <member>military</member>
+                    <member>nudity</member>
+                    <member>parked</member>
+                    <member>philosophy-and-political-advocacy</member>
+                    <member>phishing</member>
+                    <member>private-ip-addresses</member>
+                    <member>proxy-avoidance-and-anonymizers</member>
+                    <member>questionable</member>
+                    <member>ransomware</member>
+                    <member>real-estate</member>
+                    <member>religion</member>
+                    <member>scanning-activity</member>
+                    <member>sex-education</member>
+                    <member>shareware-and-freeware</member>
+                    <member>stock-advice-and-tools</member>
+                    <member>swimsuits-and-intimate-apparel</member>
+                    <member>weapons</member>
+                  </block>
+                </credential-enforcement>
+                <description>TS</description>
+                <allow>
+                  <member>Kali- Allow</member>
+                  <member>URL_Allow</member>
+                </allow>
+                <alert>
+                  <member>low-risk</member>
+                  <member>proxy-avoidance-and-anonymizers</member>
+                  <member>social-networking</member>
+                  <member>streaming-media</member>
+                  <member>unknown</member>
+                </alert>
+                <block>
+                  <member>abortion</member>
+                  <member>abused-drugs</member>
+                  <member>adult</member>
+                  <member>AI-meeting-assistant</member>
+                  <member>alcohol-and-tobacco</member>
+                  <member>browser-runtime-attack</member>
+                  <member>command-and-control</member>
+                  <member>compromised-website</member>
+                  <member>copyright-infringement</member>
+                  <member>cryptocurrency</member>
+                  <member>dating</member>
+                  <member>extremism</member>
+                  <member>gambling</member>
+                  <member>games</member>
+                  <member>grayware</member>
+                  <member>hacking</member>
+                  <member>malware</member>
+                  <member>marijuana</member>
+                  <member>military</member>
+                  <member>nudity</member>
+                  <member>philosophy-and-political-advocacy</member>
+                  <member>phishing</member>
+                  <member>questionable</member>
+                  <member>ransomware</member>
+                  <member>real-estate</member>
+                  <member>religion</member>
+                  <member>scanning-activity</member>
+                  <member>sex-education</member>
+                  <member>stock-advice-and-tools</member>
+                  <member>swimsuits-and-intimate-apparel</member>
+                  <member>weapons</member>
+                </block>
+              </entry>
+            </url-filtering>
+            <custom-url-category>
+              <entry name="URL_Allow">
+                <list>
+                  <member>https://chatgpt.com/</member>
+                  <member>https://copilot.microsoft.com/</member>
+                  <member>https://gemini.google.com/?hl=en-IN</member>
+                  <member>https://x.ai/grok</member>
+                  <member>https://ulaa.com/</member>
+                  <member>https://www.metasploit.com/download</member>
+                  <member>https://github.com/</member>
+                  <member>*.github.com</member>
+                  <member>*.usgbc.org</member>
+                  <member>https://massgrave.dev/</member>
+                  <member>*.secpod.com</member>
+                  <member>*.massgrave.dev</member>
+                </list>
+                <type>URL List</type>
+                <description>URL whitelisting </description>
+              </entry>
+              <entry name="Kali- Allow">
+                <list>
+                  <member>cdimage.kali.org</member>
+                  <member>kali.download</member>
+                  <member>*.kali.org</member>
+                </list>
+                <type>URL List</type>
+                <description>For VAPT</description>
+              </entry>
+            </custom-url-category>
+            <dos-protection>
+              <entry name="UnAuth Access">
+                <flood>
+                  <tcp-syn>
+                    <red>
+                      <alarm-rate>10000</alarm-rate>
+                      <activate-rate>10000</activate-rate>
+                      <maximal-rate>40000</maximal-rate>
+                    </red>
+                    <enable>yes</enable>
+                  </tcp-syn>
+                  <udp>
+                    <red>
+                      <maximal-rate>40000</maximal-rate>
+                      <alarm-rate>10000</alarm-rate>
+                      <activate-rate>10000</activate-rate>
+                    </red>
+                    <enable>yes</enable>
+                  </udp>
+                  <icmp>
+                    <red>
+                      <maximal-rate>40000</maximal-rate>
+                      <alarm-rate>10000</alarm-rate>
+                      <activate-rate>10000</activate-rate>
+                    </red>
+                    <enable>yes</enable>
+                  </icmp>
+                  <icmpv6>
+                    <red>
+                      <maximal-rate>40000</maximal-rate>
+                      <alarm-rate>10000</alarm-rate>
+                      <activate-rate>10000</activate-rate>
+                    </red>
+                    <enable>yes</enable>
+                  </icmpv6>
+                  <other-ip>
+                    <red>
+                      <maximal-rate>40000</maximal-rate>
+                      <alarm-rate>10000</alarm-rate>
+                      <activate-rate>10000</activate-rate>
+                    </red>
+                    <enable>no</enable>
+                  </other-ip>
+                </flood>
+                <resource>
+                  <sessions>
+                    <enabled>no</enabled>
+                  </sessions>
+                </resource>
+                <type>classified</type>
+              </entry>
+            </dos-protection>
+          </profiles>
+          <log-settings>
+            <profiles>
+              <entry name="toSyslog">
+                <match-list>
+                  <entry name="Traffic_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>traffic</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="Threat_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>threat</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="auth_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>auth</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="Data_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>data</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="Tunnel_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>tunnel</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="Decryption_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>decryption</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                  <entry name="URL_Syslog">
+                    <send-syslog>
+                      <member>Syslog</member>
+                    </send-syslog>
+                    <log-type>url</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                </match-list>
+              </entry>
+              <entry name="Wazuh_Syslog">
+                <match-list>
+                  <entry name="Wazuh_Syslog">
+                    <send-syslog>
+                      <member>Wazuh_Syslog</member>
+                    </send-syslog>
+                    <log-type>traffic</log-type>
+                    <filter>All Logs</filter>
+                    <send-to-panorama>no</send-to-panorama>
+                    <quarantine>no</quarantine>
+                  </entry>
+                </match-list>
+              </entry>
+            </profiles>
+          </log-settings>
+          <global-protect>
+            <global-protect-portal>
+              <entry name="GP-PORTAL">
+                <portal-config>
+                  <local-address>
+                    <ip>
+                      <ipv4>59.152.52.18/29</ipv4>
+                    </ip>
+                    <interface>ethernet1/7</interface>
+                  </local-address>
+                  <client-auth>
+                    <entry name="VPN-CLIENT">
+                      <user-credential-or-client-cert-required>no</user-credential-or-client-cert-required>
+                      <os>Any</os>
+                      <authentication-profile>VPN-AUTH</authentication-profile>
+                      <authentication-message>Enter login credentials</authentication-message>
+                      <auto-retrieve-passcode>no</auto-retrieve-passcode>
+                      <use-default-browser>no</use-default-browser>
+                      <username-label>Username</username-label>
+                      <password-label>Password</password-label>
+                    </entry>
+                  </client-auth>
+                  <custom-login-page>factory-default</custom-login-page>
+                  <custom-home-page>factory-default</custom-home-page>
+                  <ssl-tls-service-profile>vpn-ssl-profile</ssl-tls-service-profile>
+                </portal-config>
+                <client-config>
+                  <root-ca>
+                    <entry name="VPN-CERT">
+                      <install-in-cert-store>yes</install-in-cert-store>
+                    </entry>
+                  </root-ca>
+                  <configs>
+                    <entry name="VPN">
+                      <hip-collection>
+                        <max-wait-time>20</max-wait-time>
+                        <collect-hip-data>yes</collect-hip-data>
+                      </hip-collection>
+                      <gateways>
+                        <external>
+                          <list>
+                            <entry name="PA FW-IP">
+                              <ip>
+                                <ipv4>59.152.52.18</ipv4>
+                              </ip>
+                              <priority-rule>
+                                <entry name="Any">
+                                  <priority>1</priority>
+                                </entry>
+                              </priority-rule>
+                              <manual>yes</manual>
+                            </entry>
+                          </list>
+                          <cutoff-time>5</cutoff-time>
+                        </external>
+                      </gateways>
+                      <authentication-override>
+                        <generate-cookie>no</generate-cookie>
+                      </authentication-override>
+                      <source-user>
+                        <member>any</member>
+                      </source-user>
+                      <os>
+                        <member>any</member>
+                      </os>
+                      <gp-app-config>
+                        <config>
+                          <entry name="connect-method">
+                            <value>
+                              <member>on-demand</member>
+                            </value>
+                          </entry>
+                          <entry name="refresh-config-interval">
+                            <value>
+                              <member>24</member>
+                            </value>
+                          </entry>
+                          <entry name="agent-user-override">
+                            <value>
+                              <member>with-comment</member>
+                            </value>
+                          </entry>
+                          <entry name="uninstall">
+                            <value>
+                              <member>with-passcode</member>
+                            </value>
+                          </entry>
+                          <entry name="client-upgrade">
+                            <value>
+                              <member>prompt</member>
+                            </value>
+                          </entry>
+                          <entry name="enable-signout">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="allow-extend-session">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="use-sso">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="use-sso-pin">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="use-sso-macos">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="logout-remove-sso">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="krb-auth-fail-fallback">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="default-browser">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="retry-tunnel">
+                            <value>
+                              <member>30</member>
+                            </value>
+                          </entry>
+                          <entry name="retry-timeout">
+                            <value>
+                              <member>5</member>
+                            </value>
+                          </entry>
+                          <entry name="traffic-enforcement">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="enforce-globalprotect">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="captive-portal-exception-timeout">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="captive-portal-using-default-browser">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="traffic-blocking-notification-delay">
+                            <value>
+                              <member>15</member>
+                            </value>
+                          </entry>
+                          <entry name="display-traffic-blocking-notification-msg">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="traffic-blocking-notification-msg">
+                            <value>
+                              <member>&lt;div style="font-family:'Helvetica Neue';"&gt;&lt;h1 style="color:red;text-align:center; margin: 0; font-size: 30px;"&gt;Notice&lt;/h1&gt;&lt;p style="margin: 0;font-size: 15px; line-height: 1.2em;"&gt;To access the network, you must first connect to GlobalProtect.&lt;/p&gt;&lt;/div&gt;</member>
+                            </value>
+                          </entry>
+                          <entry name="allow-traffic-blocking-notification-dismissal">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="display-captive-portal-detection-msg">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="captive-portal-detection-msg">
+                            <value>
+                              <member>&lt;div style="font-family:'Helvetica Neue';"&gt;&lt;h1 style="color:red;text-align:center; margin: 0; font-size: 30px;"&gt;Captive Portal Detected&lt;/h1&gt;&lt;p style="margin: 0; font-size: 15px; line-height: 1.2em;"&gt;GlobalProtect has temporarily permitted network access for you to connect to the Internet. Follow instructions from your internet provider.&lt;/p&gt;&lt;p style="margin: 0; font-size: 15px; line-height: 1.2em;"&gt;If you let the connection time out, open GlobalProtect and click Connect to try again.&lt;/p&gt;&lt;/div&gt;</member>
+                            </value>
+                          </entry>
+                          <entry name="captive-portal-notification-delay">
+                            <value>
+                              <member>5</member>
+                            </value>
+                          </entry>
+                          <entry name="certificate-store-lookup">
+                            <value>
+                              <member>user-and-machine</member>
+                            </value>
+                          </entry>
+                          <entry name="scep-certificate-renewal-period">
+                            <value>
+                              <member>7</member>
+                            </value>
+                          </entry>
+                          <entry name="full-chain-cert-verify">
+                            <value>
+                              <member>pre-deploy</member>
+                            </value>
+                          </entry>
+                          <entry name="retain-connection-smartcard-removal">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="enable-advanced-view">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="enable-do-not-display-this-welcome-page-again">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="user-accept-terms-before-creating-tunnel">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="rediscover-network">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="wifi-to-wired-transition">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="resubmit-host-info">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="intelligent-portal">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="can-change-portal">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="can-continue-if-portal-cert-invalid">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="access-gateway-from-agent-only">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="show-agent-icon">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="user-switch-tunnel-rename-timeout">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="pre-logon-tunnel-rename-timeout">
+                            <value>
+                              <member>-1</member>
+                            </value>
+                          </entry>
+                          <entry name="enable-cache-portal-config-absence-prelogon-tunnel">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="preserve-tunnel-upon-user-logoff-timeout">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="ipsec-failover-ssl">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="display-tunnel-fallback-notification">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="ssl-only-selection">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="tunnel-mtu">
+                            <value>
+                              <member>1400</member>
+                            </value>
+                          </entry>
+                          <entry name="max-internal-gateway-connection-attempts">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="adv-internal-host-detection">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="delays-internal-host-detection">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="unified-user-id-hybrid-deployment">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="portal-timeout">
+                            <value>
+                              <member>5</member>
+                            </value>
+                          </entry>
+                          <entry name="connect-timeout">
+                            <value>
+                              <member>5</member>
+                            </value>
+                          </entry>
+                          <entry name="receive-timeout">
+                            <value>
+                              <member>30</member>
+                            </value>
+                          </entry>
+                          <entry name="split-tunnel-option">
+                            <value>
+                              <member>network-traffic</member>
+                            </value>
+                          </entry>
+                          <entry name="split-tunnel-option-mobile">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="advanced-st-public-key">
+                            <value>
+                              <member>Empty</member>
+                            </value>
+                          </entry>
+                          <entry name="enforce-dns">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="append-local-search-domain">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="flush-dns">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="agent-proxy-port">
+                            <value>
+                              <member>9999</member>
+                            </value>
+                          </entry>
+                          <entry name="agent-proxy-mode">
+                            <value>
+                              <member>1</member>
+                            </value>
+                          </entry>
+                          <entry name="proxy-multiple-autodetect">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="use-proxy">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="enable-hip-remediation">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="hip-remediation-retry">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="wsc-autodetect">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="mfa-enabled">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="mfa-listening-port">
+                            <value>
+                              <member>4501</member>
+                            </value>
+                          </entry>
+                          <entry name="mfa-notification-msg">
+                            <value>
+                              <member>You have attempted to access a protected resource that requires additional authentication. Proceed to authenticate at</member>
+                            </value>
+                          </entry>
+                          <entry name="mfa-prompt-suppress-time">
+                            <value>
+                              <member>0</member>
+                            </value>
+                          </entry>
+                          <entry name="ipv6-preferred">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="measuring-egw-tcp-connection">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="log-gateway">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="cdl-log">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="dem-notification">
+                            <value>
+                              <member>yes</member>
+                            </value>
+                          </entry>
+                          <entry name="dem-agent">
+                            <value>
+                              <member>not-install</member>
+                            </value>
+                          </entry>
+                          <entry name="dem-agent-action">
+                            <value>
+                              <member>no-action</member>
+                            </value>
+                          </entry>
+                          <entry name="quarantine-add-message">
+                            <value>
+                              <member>Your security policy has restricted access to the network from this device. If the issue persists, contact your administrator.</member>
+                            </value>
+                          </entry>
+                          <entry name="quarantine-remove-message">
+                            <value>
+                              <member>Your security policy has restored access to the network from this device. If you still cannot access the network, contact your administrator.</member>
+                            </value>
+                          </entry>
+                          <entry name="init-panel">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="user-input-on-top">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                          <entry name="allow-disable-cbl">
+                            <value>
+                              <member>no</member>
+                            </value>
+                          </entry>
+                        </config>
+                      </gp-app-config>
+                      <agent-ui>
+                        <max-agent-user-overrides>0</max-agent-user-overrides>
+                        <agent-user-override-timeout>0</agent-user-override-timeout>
+                        <uninstall-password>-AQ==opxXxolN7m6CUVENWMBweO4/Sb8=56UyyadbKtxIqlbOyH7ZWQ==</uninstall-password>
+                      </agent-ui>
+                      <save-user-credentials>1</save-user-credentials>
+                      <portal-2fa>no</portal-2fa>
+                      <manual-only-gateway-2fa>no</manual-only-gateway-2fa>
+                      <internal-gateway-2fa>no</internal-gateway-2fa>
+                      <auto-discovery-external-gateway-2fa>no</auto-discovery-external-gateway-2fa>
+                      <mdm-enrollment-port>443</mdm-enrollment-port>
+                    </entry>
+                  </configs>
+                </client-config>
+                <satellite-config>
+                  <client-certificate>
+                    <local/>
+                  </client-certificate>
+                </satellite-config>
+              </entry>
+            </global-protect-portal>
+            <global-protect-gateway>
+              <entry name="GP-GATEWAY">
+                <roles>
+                  <entry name="default">
+                    <login-lifetime>
+                      <days>30</days>
+                    </login-lifetime>
+                    <inactivity-logout>180</inactivity-logout>
+                    <lifetime-notify-prior>30</lifetime-notify-prior>
+                    <lifetime-notify-message>Your GlobalProtect session will expire in 30 minutes. Please save your work before your session expires.</lifetime-notify-message>
+                    <inactivity-notify-prior>30</inactivity-notify-prior>
+                    <inactivity-notify-message>Your GlobalProtect session will time out in 30 minutes. Please save your work before your session times out.</inactivity-notify-message>
+                    <admin-logout-notify>no</admin-logout-notify>
+                    <admin-logout-notify-message>Your administrator has logged you out.</admin-logout-notify-message>
+                  </entry>
+                </roles>
+                <local-address>
+                  <interface>ethernet1/7</interface>
+                </local-address>
+                <client-auth>
+                  <entry name="GP-CLIENT_AUTH">
+                    <os>Any</os>
+                    <authentication-profile>VPN-AUTH</authentication-profile>
+                    <authentication-message>Enter login credentials</authentication-message>
+                    <user-credential-or-client-cert-required>no</user-credential-or-client-cert-required>
+                    <auto-retrieve-passcode>no</auto-retrieve-passcode>
+                    <username-label>Username</username-label>
+                    <password-label>Password</password-label>
+                  </entry>
+                </client-auth>
+                <remote-user-tunnel-configs>
+                  <entry name="GP-CLIENT-AUTH">
+                    <split-tunneling>
+                      <include-domains>
+                        <list/>
+                      </include-domains>
+                      <exclude-domains>
+                        <list/>
+                      </exclude-domains>
+                      <access-route>
+                        <member>0.0.0.0/0</member>
+                        <member>Techsec LAN</member>
+                      </access-route>
+                      <exclude-access-route/>
+                      <include-applications/>
+                      <exclude-applications/>
+                    </split-tunneling>
+                    <authentication-override>
+                      <generate-cookie>no</generate-cookie>
+                    </authentication-override>
+                    <source-address>
+                      <ip-address/>
+                      <region/>
+                    </source-address>
+                    <source-user>
+                      <member>any</member>
+                    </source-user>
+                    <authentication-server-ip-pool/>
+                    <ip-pool>
+                      <member>10.31.32.1-10.31.32.150</member>
+                    </ip-pool>
+                    <os>
+                      <member>any</member>
+                    </os>
+                    <retrieve-framed-ip-address>no</retrieve-framed-ip-address>
+                    <no-direct-access-to-local-network>no</no-direct-access-to-local-network>
+                  </entry>
+                </remote-user-tunnel-configs>
+                <ssl-tls-service-profile>vpn-ssl-profile</ssl-tls-service-profile>
+                <tunnel-mode>yes</tunnel-mode>
+                <remote-user-tunnel>tunnel.1</remote-user-tunnel>
+              </entry>
+            </global-protect-gateway>
+          </global-protect>
+          <tag>
+            <entry name="Blazznet_ISP"/>
+          </tag>
+          <address-group>
+            <entry name="ISP_IP2">
+              <static>
+                <member>59.152.52.20</member>
+              </static>
+            </entry>
+            <entry name="Add_ON_Server">
+              <static>
+                <member>192.168.9.211-ELK Stack</member>
+                <member>192.168.9.212-ELK</member>
+                <member>192.168.9.249-Proxmox</member>
+              </static>
+              <description>Soc</description>
+            </entry>
+            <entry name="Blocklist_IPs">
+              <static>
+                <member>87.251.64.149</member>
+                <member>Block_Malicious_IP</member>
+              </static>
+              <description>Updated IPs that needed to be blocked</description>
+            </entry>
+          </address-group>
+          <sdwan-interface-profile/>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>

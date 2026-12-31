@@ -1,0 +1,1048 @@
+{
+  "system_info": {
+    "hostname": "Techsec_FW",
+    "domain": null,
+    "ip_address": "192.168.1.1",
+    "netmask": "255.255.255.0",
+    "default_gateway": "192.168.1.1",
+    "dns_primary": "8.8.8.8",
+    "dns_secondary": "4.2.2.2",
+    "timezone": "Asia/Calcutta",
+    "ntp_primary": null,
+    "ntp_secondary": null,
+    "login_banner": "This is a private system which may be accessed and used for authorized business purposes only.\n\nTHERE IS NO RIGHT OF PRIVACY FOR ANY PERSON ACCESSING OR USING THIS SYSTEM.",
+    "panorama_primary": null,
+    "panorama_secondary": null,
+    "permitted_mgmt_services": [
+      "disable-telnet",
+      "disable-http"
+    ],
+    "password_complexity": null
+  },
+  "ha_info": {
+    "enabled": false
+  },
+  "mgmt_profiles": {
+    "LAN Mgmt Profile": {
+      "services": [
+        "https",
+        "ssh",
+        "ping"
+      ],
+      "permitted_ips": []
+    },
+    "Blazznet-WAN": {
+      "services": [
+        "http",
+        "https",
+        "ping",
+        "snmp"
+      ],
+      "permitted_ips": []
+    },
+    "SOC": {
+      "services": [
+        "ping"
+      ],
+      "permitted_ips": []
+    }
+  },
+  "interfaces_count": 7,
+  "interfaces": {
+    "ethernet1/1": {
+      "type": "ethernet",
+      "ip": null,
+      "management_profile": null,
+      "comment": null
+    },
+    "ethernet1/2": {
+      "type": "ethernet",
+      "ip": null,
+      "management_profile": null,
+      "comment": null
+    },
+    "ethernet1/3": {
+      "type": "ethernet",
+      "ip": [],
+      "management_profile": null,
+      "comment": "Vlan-SOC"
+    },
+    "ethernet1/4": {
+      "type": "ethernet",
+      "ip": [
+        "Techsec LAN"
+      ],
+      "management_profile": "LAN Mgmt Profile",
+      "comment": "LAN"
+    },
+    "ethernet1/7": {
+      "type": "ethernet",
+      "ip": [
+        "59.152.52.18/29"
+      ],
+      "management_profile": "Blazznet-WAN",
+      "comment": "WAN Test"
+    },
+    "ethernet1/8": {
+      "type": "ethernet",
+      "ip": [],
+      "management_profile": null,
+      "comment": "PCPL to TS LAN"
+    },
+    "ethernet1/6": {
+      "type": "ethernet",
+      "ip": [],
+      "management_profile": null,
+      "comment": null
+    }
+  },
+  "zones": {
+    "trust": {
+      "interfaces": [
+        "ethernet1/4"
+      ],
+      "zone_protection_profile": null
+    },
+    "untrust": {
+      "interfaces": [
+        "ethernet1/7"
+      ],
+      "zone_protection_profile": null
+    },
+    "PCPL_Tunnel": {
+      "interfaces": [
+        "tunnel.3"
+      ],
+      "zone_protection_profile": null
+    },
+    "VPN-ZONE": {
+      "interfaces": [
+        "tunnel.1"
+      ],
+      "zone_protection_profile": null
+    },
+    "Trunk-Vlan": {
+      "interfaces": [],
+      "zone_protection_profile": null
+    },
+    "SOC": {
+      "interfaces": [
+        "ethernet1/3.100",
+        "vlan.100"
+      ],
+      "zone_protection_profile": null
+    },
+    "to_Checkpoint": {
+      "interfaces": [],
+      "zone_protection_profile": null
+    },
+    "TS-MGMT": {
+      "interfaces": [
+        "ethernet1/3.101",
+        "vlan.101"
+      ],
+      "zone_protection_profile": null
+    }
+  },
+  "virtual_routers": {
+    "WAN_GW": {
+      "interfaces": [
+        "ethernet1/3.100",
+        "ethernet1/3.101",
+        "ethernet1/4",
+        "ethernet1/7",
+        "tunnel.1",
+        "tunnel.3",
+        "vlan.100"
+      ],
+      "static_routes": [
+        {
+          "name": "WAN GW",
+          "destination": "0.0.0.0/0",
+          "nexthop": "WAN Gateway",
+          "interface": "ethernet1/7",
+          "metric": "1"
+        },
+        {
+          "name": "Forti",
+          "destination": "192.168.0.0PCPL",
+          "nexthop": null,
+          "interface": "tunnel.3",
+          "metric": "10"
+        },
+        {
+          "name": "PCPL10.24",
+          "destination": "10 SERIES",
+          "nexthop": null,
+          "interface": "tunnel.3",
+          "metric": "10"
+        },
+        {
+          "name": "PCPL_4.0",
+          "destination": "Santacruz FW",
+          "nexthop": null,
+          "interface": "tunnel.3",
+          "metric": "10"
+        }
+      ]
+    },
+    "techsec-pcpl-bgp": {
+      "interfaces": [
+        "ethernet1/8"
+      ],
+      "static_routes": []
+    }
+  },
+  "objects_summary": {
+    "address_objects_count": 50,
+    "unreferenced_address_objects": 29,
+    "unreferenced_address_objects_sample": [
+      "ANY",
+      "WAN Gateway",
+      "PCPl to TS LAN connectivity",
+      "10.10.1.12",
+      "PCPL LAN1",
+      "10.10.1.2",
+      "PCPL GW internal4",
+      "PCPL_POOL",
+      "10.10.1.4",
+      "10.10.1.1"
+    ],
+    "address_groups_count": 3,
+    "unreferenced_address_groups": 1,
+    "unreferenced_address_groups_sample": [
+      "ISP_IP2"
+    ],
+    "service_objects_count": 4,
+    "service_groups_count": 0
+  },
+  "security_rules_summary": {
+    "total_rules": 18,
+    "disabled_rules": 1,
+    "allow_rules": 16,
+    "deny_rules": 1,
+    "risky_rules_count": 16,
+    "risky_rules": [
+      {
+        "rule_name": "Allow_PC_Bypass",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "Allow_PC_Bypass",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "trust"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "Whitelist-IP"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "Wazuh_Syslog",
+          "description": "These PCs are used for testing for VAPT, Sentinelone testing, VAPT tools etc"
+        }
+      },
+      {
+        "rule_name": "Internet to MISP and ToolBoard",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "Internet to MISP and ToolBoard",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "untrust"
+          ],
+          "to_zones": [
+            "trust"
+          ],
+          "sources": [
+            "any"
+          ],
+          "destinations": [
+            "59.152.52.19",
+            "59.152.52.20"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "8000",
+            "service-http",
+            "service-https"
+          ],
+          "profile_setting": null,
+          "log_start": "yes",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "Kali-Allow",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "Kali-Allow",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "SOC"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "192.168.8.55"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "url-filtering": [
+                "Kali-Allow"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "rule1",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "Both Source and Destination set to 'any'",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "rule1",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "trust"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "any"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "url-filtering": [
+                "URL_Filtering"
+              ],
+              "virus": [
+                "default"
+              ],
+              "vulnerability": [
+                "default"
+              ],
+              "spyware": [
+                "default"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "Techsec_TO_192.168.8.20-Printer",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "Techsec_TO_192.168.8.20-Printer",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "trust"
+          ],
+          "to_zones": [
+            "SOC"
+          ],
+          "sources": [
+            "Techsec LAN"
+          ],
+          "destinations": [
+            "192.168.8.20-Printer"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "SOC-WAN",
+        "action": "allow",
+        "issues": [
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "SOC-WAN",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "SOC"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "SOC-LAN"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "application-default"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "file-blocking": [
+                "basic file blocking"
+              ],
+              "virus": [
+                "default"
+              ],
+              "vulnerability": [
+                "default"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "SOC-WAN-For Kali",
+        "action": "allow",
+        "issues": [
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "SOC-WAN-For Kali",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "SOC"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "SOC-LAN"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "application-default"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "file-blocking": [
+                "basic file blocking"
+              ],
+              "virus": [
+                "default"
+              ],
+              "vulnerability": [
+                "default"
+              ],
+              "url-filtering": [
+                "Kali-Allow"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "TS-MGMT_TO_ALL",
+        "action": "allow",
+        "issues": [
+          "Both Source and Destination set to 'any'",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "TS-MGMT_TO_ALL",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "TS-MGMT"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "any"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "application-default"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "SOC_TO_PCPL-192.168.0.252",
+        "action": "allow",
+        "issues": [
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "SOC_TO_PCPL-192.168.0.252",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "SOC"
+          ],
+          "to_zones": [
+            "PCPL_Tunnel"
+          ],
+          "sources": [
+            "SOC-LAN"
+          ],
+          "destinations": [
+            "192.168.0.252_PCPL_Zabbix"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "application-default"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "TS-MGMT_TO_TECHSEC_LAN",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "TS-MGMT_TO_TECHSEC_LAN",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "TS-MGMT",
+            "trust"
+          ],
+          "to_zones": [
+            "trust",
+            "TS-MGMT"
+          ],
+          "sources": [
+            "172.168.1.0_TS-MGMT",
+            "Techsec LAN"
+          ],
+          "destinations": [
+            "Techsec LAN",
+            "172.168.1.0_TS-MGMT"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "SOC-to-TS_LAN",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "SOC-to-TS_LAN",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "SOC"
+          ],
+          "to_zones": [
+            "trust"
+          ],
+          "sources": [
+            "SOC-LAN"
+          ],
+          "destinations": [
+            "192.168.9.132 - CISO",
+            "Add_ON_Server",
+            "SERVER"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "url-filtering": [
+                "URL_Filtering"
+              ],
+              "virus": [
+                "default"
+              ],
+              "spyware": [
+                "default"
+              ],
+              "vulnerability": [
+                "default"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "TS_PCPL",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "TS_PCPL",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "trust",
+            "TS-MGMT"
+          ],
+          "to_zones": [
+            "PCPL_Tunnel"
+          ],
+          "sources": [
+            "172.168.1.0_TS-MGMT",
+            "Techsec LAN"
+          ],
+          "destinations": [
+            "192.168.0.0PCPL",
+            "192.168.10.0/24",
+            "Santacruz FW"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "PCPL_TS",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "PCPL_TS",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "PCPL_Tunnel"
+          ],
+          "to_zones": [
+            "trust",
+            "TS-MGMT"
+          ],
+          "sources": [
+            "192.168.0.0PCPL",
+            "192.168.10.0/24",
+            "Santacruz FW"
+          ],
+          "destinations": [
+            "172.168.1.0_TS-MGMT",
+            "Techsec LAN"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": "toSyslog",
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "VPN-Policy",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "VPN-Policy",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "VPN-ZONE"
+          ],
+          "to_zones": [
+            "trust"
+          ],
+          "sources": [
+            "VPN-Pool"
+          ],
+          "destinations": [
+            "Techsec LAN"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "yes",
+          "log_end": "no",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "VPN-Policy-INTERNET",
+        "action": "allow",
+        "issues": [
+          "Application 'any' combined with broad service",
+          "No Security Profile Group (AV/IPS/WildFire) attached",
+          "No Log Forwarding Profile attached",
+          "Application 'any' (App-ID not utilized)"
+        ],
+        "rule": {
+          "name": "VPN-Policy-INTERNET",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "VPN-ZONE"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "VPN-Pool"
+          ],
+          "destinations": [
+            "any"
+          ],
+          "applications": [
+            "any"
+          ],
+          "services": [
+            "any"
+          ],
+          "profile_setting": null,
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      },
+      {
+        "rule_name": "GP-Portal-WAN",
+        "action": "allow",
+        "issues": [
+          "No Log Forwarding Profile attached"
+        ],
+        "rule": {
+          "name": "GP-Portal-WAN",
+          "disabled": false,
+          "action": "allow",
+          "from_zones": [
+            "untrust"
+          ],
+          "to_zones": [
+            "untrust"
+          ],
+          "sources": [
+            "any"
+          ],
+          "destinations": [
+            "59.152.52.18",
+            "VPN-Domain"
+          ],
+          "applications": [
+            "ssl",
+            "web-browsing"
+          ],
+          "services": [
+            "NAS",
+            "service-http",
+            "service-https"
+          ],
+          "profile_setting": {
+            "type": "profiles",
+            "details": {
+              "vulnerability": [
+                "strict"
+              ]
+            }
+          },
+          "log_start": "no",
+          "log_end": "yes",
+          "log_setting": null,
+          "description": ""
+        }
+      }
+    ]
+  },
+  "nat_rules_summary": {
+    "total_nat_rules": 6,
+    "disabled_nat_rules": 0,
+    "nat_rules": [
+      {
+        "name": "MISP",
+        "disabled": false,
+        "from_zones": [
+          "untrust"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "any"
+        ],
+        "destinations": [
+          "59.152.52.20"
+        ],
+        "service": "any",
+        "source_translation": null,
+        "destination_translation": "dnat (WAZUH:None)"
+      },
+      {
+        "name": "ToolBoard",
+        "disabled": false,
+        "from_zones": [
+          "untrust"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "any"
+        ],
+        "destinations": [
+          "59.152.52.19"
+        ],
+        "service": "any",
+        "source_translation": null,
+        "destination_translation": "dnat (ToolBoard_192.168.9.209:8000)"
+      },
+      {
+        "name": "SOC-LAN to WAN",
+        "disabled": false,
+        "from_zones": [
+          "SOC"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "SOC-LAN"
+        ],
+        "destinations": [
+          "any"
+        ],
+        "service": "any",
+        "source_translation": "dynamic-ip-and-port (PAT)",
+        "destination_translation": null
+      },
+      {
+        "name": "TS-MGMT_LAN to WAN",
+        "disabled": false,
+        "from_zones": [
+          "TS-MGMT"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "any"
+        ],
+        "destinations": [
+          "any"
+        ],
+        "service": "any",
+        "source_translation": "dynamic-ip-and-port (PAT)",
+        "destination_translation": null
+      },
+      {
+        "name": "VPN to WAN",
+        "disabled": false,
+        "from_zones": [
+          "VPN-ZONE"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "VPN-Pool"
+        ],
+        "destinations": [
+          "any"
+        ],
+        "service": "any",
+        "source_translation": "dynamic-ip-and-port (PAT)",
+        "destination_translation": null
+      },
+      {
+        "name": "LAN to WAN",
+        "disabled": false,
+        "from_zones": [
+          "trust"
+        ],
+        "to_zones": [
+          "untrust"
+        ],
+        "sources": [
+          "any"
+        ],
+        "destinations": [
+          "any"
+        ],
+        "service": "any",
+        "source_translation": "dynamic-ip-and-port (PAT)",
+        "destination_translation": null
+      }
+    ]
+  },
+  "decryption_rules_count": 0,
+  "security_profiles_defined": {
+    "virus": [],
+    "spyware": [],
+    "vulnerability": [],
+    "url-filtering": [
+      "URL_Filtering",
+      "Kali-Allow"
+    ],
+    "file-blocking": [],
+    "wildfire-analysis": []
+  },
+  "profile_groups": []
+}

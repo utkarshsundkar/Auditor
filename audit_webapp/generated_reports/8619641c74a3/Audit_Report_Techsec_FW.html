@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Audit Report — Techsec_FW</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "Techsec_FW Security Audit Report — Confidential";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.46;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .cover-banner .eyebrow {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #93c5fd;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .cover-banner h1 {
+    margin: 0 0 6px 0;
+    font-size: 17pt;
+    color: #ffffff;
+  }
+  .cover-banner .sub {
+    font-size: 9pt;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: #0f172a;
+    border-bottom: 2px solid #cbd5e1;
+    padding-bottom: 4px;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: #1e3a8a;
+    margin: 10px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p, ul, ol { margin: 4px 0 7px 0; }
+  li { margin-bottom: 2.5px; }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 12px 0;
+    font-size: 7.9pt;
+  }
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 5px 5px;
+    border: 1px solid #1e293b;
+  }
+  td {
+    padding: 4px 5px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  .callout-caution {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .callout-title {
+    color: #991b1b;
+    font-weight: 700;
+    font-size: 9.5pt;
+    margin-bottom: 5px;
+  }
+  .finding-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 9px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .finding-card .loc { color: #475569; font-size: 8.6pt; }
+  .diagram-card {
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 8px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .diagram-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .pie-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+  }
+  .pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 9pt;
+  }
+  .leg-item { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .sev {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #ffffff;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
+  .sev-crit { background: #dc2626; }
+  .sev-high { background: #ea580c; }
+  .sev-med  { background: #d97706; }
+  .sev-low  { background: #2563eb; }
+  .sev-ok   { background: #16a34a; }
+</style>
+</head>
+<body>
+  <div class="cover-banner">
+    <div class="eyebrow">Palo Alto Networks Firewall Security &amp; Configuration Audit</div>
+    <h1>Techsec_FW — Security Audit Report</h1>
+    <p class="sub">File: 16_12_2026 1.xml (4,394 lines) &nbsp;|&nbsp; PAN-OS 11.1.0 &nbsp;|&nbsp; Template: Standalone &nbsp;|&nbsp; Date: December 16, 2026</p>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  
+<div class="diagram-card">
+  <div class="diagram-title">Security Findings by Severity (16 Total)</div>
+  <div class="pie-wrap">
+    <svg viewBox="0 0 240 240" width="205" height="205" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 120.00,120.00 L 120.00,24.00 A 96.00,96.00 0 0,1 216.00,120.00 Z" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 216.00,120.00 A 96.00,96.00 0 0,1 52.12,187.88 Z" fill="#ea580c" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 52.12,187.88 A 96.00,96.00 0 0,1 52.12,52.12 Z" fill="#d97706" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 52.12,52.12 A 96.00,96.00 0 0,1 120.00,24.00 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="120.0" cy="120.0" r="45" fill="#ffffff"/>
+      <text x="120.0" y="116.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">16</text>
+      <text x="120.0" y="135.0" text-anchor="middle" font-size="11" fill="#475569">Findings</text>
+    </svg>
+    <div class="pie-legend">
+      <div class="leg-item"><span class="dot" style="background:#dc2626"></span><strong>Critical:</strong> 4 (25.0%)</div><div class="leg-item"><span class="dot" style="background:#ea580c"></span><strong>High:</strong> 6 (37.5%)</div><div class="leg-item"><span class="dot" style="background:#d97706"></span><strong>Medium:</strong> 4 (25.0%)</div><div class="leg-item"><span class="dot" style="background:#2563eb"></span><strong>Low / Hygiene:</strong> 2 (12.5%)</div>
+    </div>
+  </div>
+</div>
+  
+        <div class="callout-caution">
+          <div class="callout-title">CAUTION — Most Urgent Risks Requiring Immediate Attention</div>
+          <ol><li><strong>[C1] Administrative Services or Cleartext SNMPv2c Exposed:</strong> Publicly reachable administrative UI/SNMP allows external attackers to probe, intercept credentials (HTTP), enumerate device telemetry (SNMPv2c), or brute-force firewall management.</li><li><strong>[C2] Policy Shadowing &amp; Broken Blocklist / EDL Enforcement:</strong> Shadowed deny/EDL/geo-block rules and misconfigured blocklist rules are never enforced, silently allowing traffic from/to malicious IPs, blocked applications, or unapproved destinations.</li><li><strong>[C3] Single-Factor GlobalProtect VPN Without Account Lockout:</strong> Expired certificates break or degrade TLS trust (training users to ignore warnings), while single-factor local VPN auth without account lockout exposes internal networks to unlimited password-spraying and credential brute-force attacks.</li><li><strong>[H1] SSL/TLS Decryption Trust-Bypass Configuration &amp; Absent Decryption Policy:</strong> Using the same trusted CA for <code>forward-untrust-certificate</code> causes clients to silently accept expired, self-signed, or spoofed upstream certificates when decrypted. With 0 decryption rules active, AV/IPS/WildFire/File-Blocking cannot inspect encrypted TLS payloads.</li></ol>
+        </div>
+
+  <h2>2. Device Profile &amp; System Posture</h2>
+  <table>
+    <thead><tr><th>Parameter</th><th>Detected Configuration</th><th>Audit Notes</th></tr></thead>
+    <tbody><tr><td><strong>Hostname / Template</strong></td><td><code>Techsec_FW</code> / <code>Standalone</code></td><td>Identifier</td></tr><tr><td><strong>Panorama Server</strong></td><td><code>Standalone</code></td><td>Standalone</td></tr><tr><td><strong>Management IP / Gateway</strong></td><td><code>192.168.1.1</code> / <code>192.168.1.1</code></td><td>Permitted IPs: Unrestricted</td></tr><tr><td><strong>Management Services</strong></td><td>HTTP disabled: <code>yes</code>, Telnet disabled: <code>yes</code>, SSH Profile: <code>Default</code></td><td>TLS Profile: fw-ssl-profile</td></tr><tr><td><strong>Password Complexity &amp; Lockout</strong></td><td><code>enabled=yes, min=8, expiry=None</code></td><td>Lockout: 5 attempts / 10m | Idle: Defaultm</td></tr><tr><td><strong>High Availability (HA)</strong></td><td><code>Disabled</code></td><td>Single Point of Failure</td></tr><tr><td><strong>NTP / Timezone</strong></td><td><code>pool.ntp.org</code> / <code>in.pool.ntp.org</code></td><td>Timezone: Asia/Calcutta</td></tr><tr><td><strong>DNS Resolvers</strong></td><td><code>8.8.8.8</code> / <code>4.2.2.2</code></td><td>Public DNS in use</td></tr><tr><td><strong>Dynamic Updates</strong></td><td>Threats: <code>weekly</code> | AV: <code>weekly</code></td><td>WildFire: None</td></tr><tr><td><strong>SSL Decryption</strong></td><td><code>0</code> Decryption Rules</td><td>Trust CA: None | Untrust CA: None</td></tr><tr><td><strong>Object Hygiene</strong></td><td>Addresses: <code>56</code> (24 unused / 42.9%)</td><td>Groups unused: 1/3 | Services unused: 2/6</td></tr></tbody>
+  </table>
+
+  <h2>3. Network Topology, Zones &amp; Certificates</h2>
+  
+<div class="diagram-card">
+  <div class="diagram-title">Techsec_FW Zone &amp; Interface Architecture</div>
+  <svg viewBox="0 0 860 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <g><line x1="234" y1="47" x2="355" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/><line x1="234" y1="123" x2="355" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/><line x1="234" y1="199" x2="355" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/><line x1="626" y1="47" x2="505" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/><line x1="626" y1="123" x2="505" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/><line x1="626" y1="199" x2="505" y2="130.0" stroke="#94a3b8" stroke-width="1.8"/></g>
+    <rect x="355" y="90.0" width="150" height="80" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="2"/><text x="430" y="120.0" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Techsec_FW</text><text x="430" y="138.0" text-anchor="middle" fill="#93c5fd" font-size="10.5">PAN-OS 11.1.0</text><text x="430" y="154.0" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Rules: 22 | HA: Off</text>
+    <rect x="14" y="18" width="220" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="124.0" y="37" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="700">trust (ZPP: None)</text><text x="124.0" y="52" text-anchor="middle" fill="#334155" font-size="9.5">ethernet1/4</text><text x="124.0" y="66" text-anchor="middle" fill="#475569" font-size="9">Techsec LAN</text><rect x="14" y="94" width="220" height="58" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/><text x="124.0" y="113" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">untrust (ZPP: UnAuth Access)</text><text x="124.0" y="128" text-anchor="middle" fill="#334155" font-size="9.5">ethernet1/7</text><text x="124.0" y="142" text-anchor="middle" fill="#475569" font-size="9">59.152.52.18/29</text><rect x="14" y="170" width="220" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="124.0" y="189" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">PCPL_Tunnel (ZPP: None)</text><text x="124.0" y="204" text-anchor="middle" fill="#334155" font-size="9.5">tunnel.3</text><text x="124.0" y="218" text-anchor="middle" fill="#475569" font-size="9">Unnumbered / Tunnel</text><rect x="626" y="18" width="220" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="736.0" y="37" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">VPN-ZONE (ZPP: None)</text><text x="736.0" y="52" text-anchor="middle" fill="#334155" font-size="9.5">tunnel.1</text><text x="736.0" y="66" text-anchor="middle" fill="#475569" font-size="9">Unnumbered / Tunnel</text><rect x="626" y="94" width="220" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="736.0" y="113" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">SOC (ZPP: None)</text><text x="736.0" y="128" text-anchor="middle" fill="#334155" font-size="9.5">ethernet1/3.100, vlan.100</text><text x="736.0" y="142" text-anchor="middle" fill="#475569" font-size="9">192.168.8.1/24</text><rect x="626" y="170" width="220" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="736.0" y="189" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">TS-MGMT (ZPP: None)</text><text x="736.0" y="204" text-anchor="middle" fill="#334155" font-size="9.5">ethernet1/3.101, vlan.101</text><text x="736.0" y="218" text-anchor="middle" fill="#475569" font-size="9">172.168.1.1/24</text>
+  </svg>
+</div>
+  <h3>3.1 Security Zones (8)</h3>
+  <table>
+    <thead><tr><th>Zone</th><th>Interfaces</th><th>IP Addresses</th><th>Zone Protection Profile</th><th>User-ID</th></tr></thead>
+    <tbody><tr><td><code>trust</code></td><td><code>ethernet1/4</code></td><td><code>Techsec LAN</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr><tr><td><code>untrust</code></td><td><code>ethernet1/7</code></td><td><code>59.152.52.18/29</code></td><td>UnAuth Access</td><td>No</td></tr><tr><td><code>PCPL_Tunnel</code></td><td><code>tunnel.3</code></td><td><code>—</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr><tr><td><code>VPN-ZONE</code></td><td><code>tunnel.1</code></td><td><code>—</code></td><td><span class="sev sev-high">NONE</span></td><td>Yes</td></tr><tr><td><code>Trunk-Vlan</code></td><td><code>None (Empty)</code></td><td><code>—</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr><tr><td><code>SOC</code></td><td><code>ethernet1/3.100, vlan.100</code></td><td><code>192.168.8.1/24</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr><tr><td><code>to_Checkpoint</code></td><td><code>None (Empty)</code></td><td><code>—</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr><tr><td><code>TS-MGMT</code></td><td><code>ethernet1/3.101, vlan.101</code></td><td><code>172.168.1.1/24</code></td><td><span class="sev sev-high">NONE</span></td><td>No</td></tr></tbody>
+  </table>
+  
+        <h3>3.2 Certificates Inventory (7)</h3>
+        <table>
+          <thead><tr><th>Name</th><th>Subject</th><th>Issuer</th><th>Expires (GMT)</th><th>Status</th></tr></thead>
+          <tbody><tr><td><code>VPN-CERT</code></td><td>/CN=vpn.techsecdigital.com</td><td>/CN=vpn.techsecdigital.com</td><td><code>Jan 23 22:44:24 2027 GMT</code></td><td><span class="sev sev-high">Expiring (38d)</span></td></tr><tr><td><code>GP-CERTT</code></td><td>/CN=59.152.52.18</td><td>/CN=vpn.techsecdigital.com</td><td><code>Jan 27 20:31:08 2027 GMT</code></td><td><span class="sev sev-high">Expiring (42d)</span></td></tr><tr><td><code>ts_fw_cert</code></td><td>/CN=192.168.9.1</td><td>/CN=192.168.9.1</td><td><code>Apr 18 03:45:49 2027 GMT</code></td><td><span class="sev sev-ok">Valid</span></td></tr><tr><td><code>fw-mgmt-cert</code></td><td>/CN=fw-mgmt.local</td><td>/CN=192.168.9.1</td><td><code>Apr 17 03:45:50 2027 GMT</code></td><td><span class="sev sev-ok">Valid</span></td></tr><tr><td><code>Mgmt_CERT</code></td><td>/CN=access.paloalto.com</td><td>/CN=access.paloalto.com</td><td><code>Apr 17 03:45:51 2027 GMT</code></td><td><span class="sev sev-ok">Valid</span></td></tr><tr><td><code>fw-mgmt</code></td><td>/CN=192.168.9.1</td><td>/CN=access.paloalto.com</td><td><code>Apr 17 03:45:52 2027 GMT</code></td><td><span class="sev sev-ok">Valid</span></td></tr><tr><td><code>cisodashboard</code></td><td>/CN=ciso.techsecdigital.com</td><td>/CN=ciso.techsecdigital.com</td><td><code>Oct 21 12:52:47 2027 GMT</code></td><td><span class="sev sev-ok">Valid</span></td></tr></tbody>
+        </table>
+
+  <h2>4. Critical Findings (4)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-crit">CRITICAL</span> [C1] Administrative Services or Cleartext SNMPv2c Exposed</h3>
+              <p class="loc"><strong>Location:</strong> Management Profiles (line 682), SNMP Setting (line 1786)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>WAN interface(s) expose management services: ethernet1/7 (zone <code>untrust</code>, profile <code>Blazznet-WAN</code>, services=[&#x27;http&#x27;, &#x27;https&#x27;, &#x27;snmp&#x27;], permitted-ip=ANY).</li><li>SNMPv2c enabled with cleartext community string (<code>Techsec</code>), no SNMPv3 <code>authPriv</code> configured.</li></ul>
+              <p><strong>Impact:</strong> Publicly reachable administrative UI/SNMP allows external attackers to probe, intercept credentials (HTTP), enumerate device telemetry (SNMPv2c), or brute-force firewall management.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Remove HTTP, HTTPS, SSH, and SNMP from all WAN-facing interface management profiles immediately.</li><li>Migrate SNMP from v2c to SNMPv3 (<code>authPriv</code> SHA-256 + AES) and rotate community strings.</li><li>Restrict management access via explicit <code>&lt;permitted-ip&gt;</code> allowlists on internal/out-of-band management interfaces only.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-crit">CRITICAL</span> [C2] Policy Shadowing &amp; Broken Blocklist / EDL Enforcement</h3>
+              <p class="loc"><strong>Location:</strong> Security Rulebase (line 1963)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Detected <strong>1 rule-shadowing overlap(s)</strong>: Rule #6 (<code>SOC-WAN</code>) shadows #11 (<code>SOC-WAN-For Kali</code>, action=allow)</li><li>Rule #2 (<code>Block Malicious IPs</code>) only denies service <code>[&#x27;service-https&#x27;]</code>, allowing blocklisted IPs on all other ports.</li></ul>
+              <p><strong>Impact:</strong> Shadowed deny/EDL/geo-block rules and misconfigured blocklist rules are never enforced, silently allowing traffic from/to malicious IPs, blocked applications, or unapproved destinations.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Place all Threat Intelligence EDL, Country-Block, and DNS Sinkhole deny rules at the top of the rulebase (Positions #1–#6) with <code>&lt;source&gt;</code> and <code>&lt;destination&gt;</code> properly oriented.</li><li>Ensure blocklist rules match <code>service: any</code> and <code>application: any</code> across all relevant zones.</li><li>Narrow or remove overly broad <code>any -&gt; any</code> allow rules (or move them below specific deny/allow rules).</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-crit">CRITICAL</span> [C3] Single-Factor GlobalProtect VPN Without Account Lockout</h3>
+              <p class="loc"><strong>Location:</strong> Certificates (line 147), Auth Profiles (line 416)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Certificate <code>VPN-CERT</code> (<code>/CN=vpn.techsecdigital.com</code>) expires soon on <code>Jan 23 22:44:24 2027 GMT</code> (38 days remaining).</li><li>Certificate <code>GP-CERTT</code> (<code>/CN=59.152.52.18</code>) expires soon on <code>Jan 27 20:31:08 2027 GMT</code> (42 days remaining).</li><li>Auth Profile <code>VPN-AUTH</code> uses <code>local-database</code> (9 local users) with <code>mfa-enable: no</code> and <code>lockout: NONE</code>.</li><li>GlobalProtect Portal enables <code>save-user-credentials: 1</code>.</li></ul>
+              <p><strong>Impact:</strong> Expired certificates break or degrade TLS trust (training users to ignore warnings), while single-factor local VPN auth without account lockout exposes internal networks to unlimited password-spraying and credential brute-force attacks.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Immediately renew/replace any expired or expiring certificates (and use trusted enterprise/public PKI for external portals).</li><li>Enforce Multi-Factor Authentication (SAML/RADIUS/Duo/Okta) on all remote access VPN authentication profiles.</li><li>Configure account lockout (<code>failed-attempts: 5</code>, <code>lockout-time: 15</code>) and disable <code>save-user-credentials</code>.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-crit">CRITICAL</span> [C4] Uninspected Allow Rules &amp; Unprotected / Unlogged Inbound DNAT Services</h3>
+              <p class="loc"><strong>Location:</strong> Security Rules (line 1963), NAT Rules (line 1145)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Rule #3 (<code>Internet to MISP and ToolBoard</code>) permitting inbound WAN traffic has profiles=False, log_setting=None</li><li>Rule #4 (<code>Drishti</code>) permitting inbound WAN traffic has profiles=False, log_setting=None</li><li>NAT <code>MISP</code> translates <code>service: any</code> -&gt; <code>WAZUH:same</code>.</li><li>NAT <code>ToolBoard</code> translates <code>service: any</code> -&gt; <code>ToolBoard_192.168.9.209:8000</code>.</li><li>NAT <code>Drishti360</code> translates <code>service: any</code> -&gt; <code>192.168.9.1:443</code>.</li><li><strong>11 of 17</strong> active allow rules have <strong>no Security Profiles</strong>: #1 <code>Allow_PC_Bypass</code>, #3 <code>Internet to MISP and ToolBoard</code>, #4 <code>Drishti</code>, #9 <code>TS-MGMT_TO_TECHSEC_LAN</code>, #10 <code>Techsec_TO_192.168.8.20-Printer</code>, #12 <code>TS-MGMT_TO_ALL</code>, #14 <code>SOC_TO_PCPL-192.168.0.252</code>, #16 <code>TS_PCPL</code>, #17 <code>PCPL_TS</code>, #18 <code>VPN-Policy</code>, #19 <code>VPN-Policy-INTERNET</code></li></ul>
+              <p><strong>Impact:</strong> Traffic matching unprofiled allow rules bypasses Antivirus, Vulnerability Protection (IPS), Anti-Spyware, File Blocking, and WildFire. Unlogged inbound DNAT rules leave perimeter exploits invisible to the SIEM.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Attach strict Security Profile Groups (AV, IPS, Anti-Spyware with DNS Sinkhole, File Blocking, WildFire) to all allow rules—especially inbound DNAT and VPN/inter-zone rules.</li><li>Restrict DNAT NAT rules from <code>service: any</code> to explicit required ports and enable log forwarding.</li></ul>
+            </div><h2>5. High Findings (6)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H1] SSL/TLS Decryption Trust-Bypass Configuration &amp; Absent Decryption Policy</h3>
+              <p class="loc"><strong>Location:</strong> SSL Decrypt (line ?)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><code>0</code> SSL Decryption rules are configured across the rulebase.</li></ul>
+              <p><strong>Impact:</strong> Using the same trusted CA for <code>forward-untrust-certificate</code> causes clients to silently accept expired, self-signed, or spoofed upstream certificates when decrypted. With 0 decryption rules active, AV/IPS/WildFire/File-Blocking cannot inspect encrypted TLS payloads.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Configure a dedicated, untrusted self-signed CA for <code>&lt;forward-untrust-certificate&gt;</code> and never install it in client trust stores.</li><li>Deploy phased SSL Forward Proxy &amp; SSL Inbound Inspection decryption rules with minimum TLS 1.2.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H2] NGFW Operating in Port-Based Mode (16/17 Allow Rules Use `application: any`)</h3>
+              <p class="loc"><strong>Location:</strong> Security Rules (line 1963)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><strong>16 of 17 (94.1%)</strong> active allow rules specify <code>application: any</code>.</li><li><strong>10 of 17 (58.8%)</strong> active allow rules specify <code>service: any</code>.</li></ul>
+              <p><strong>Impact:</strong> Relying on <code>application: any</code> and <code>service: any</code> bypasses PAN-OS App-ID enforcement, allowing tunneled applications, unauthorized remote tools, and arbitrary protocols over allowed ports.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Use PAN-OS Policy Optimizer to transition <code>application: any</code> rules to explicit App-IDs.</li><li>Replace <code>service: any</code> with <code>application-default</code> or explicit service objects.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H3] Telemetry Blind Spots, Missing Default-Rule Logging &amp; Unencrypted/Undefined Log Profiles</h3>
+              <p class="loc"><strong>Location:</strong> Log Settings (line 121)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><strong>11 of 22</strong> security rules have <code>log-setting: None</code>.</li><li>Default rules (<code>interzone-default</code> / <code>intrazone-default</code>) are <strong>not overridden</strong>, leaving implicit drops unlogged.</li><li>1 rule(s) disable <code>&lt;log-end&gt;no&lt;/log-end&gt;</code>: [&#x27;VPN-Policy&#x27;].</li><li>Syslog server <code>TS_syslog</code> (<code>192.168.9.139</code>) uses unencrypted/unreliable <strong>UDP/514</strong>.</li><li>Syslog server <code>Wazuh_Syslog</code> (<code>192.168.9.208</code>) uses unencrypted/unreliable <strong>UDP/514</strong>.</li><li>Log profile <code>Wazuh_Syslog</code> only forwards <code>[&#x27;traffic&#x27;]</code> (missing <code>threat</code>, <code>url</code>, <code>auth</code>, <code>wildfire</code>).</li></ul>
+              <p><strong>Impact:</strong> Unlogged rules, silent default drops, undefined log-forwarding profiles, and UDP syslog transport create forensic blind spots and risk dropping or exposing security telemetry.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Attach a verified log-forwarding profile (e.g., <code>Rakholi-log forward</code> or TLS syslog) to all security rules with <code>log-end: yes</code>.</li><li>Override <code>interzone-default</code> and <code>intrazone-default</code> to enable session-end logging and log forwarding.</li><li>Forward all log types (<code>traffic</code>, <code>threat</code>, <code>url</code>, <code>auth</code>, <code>wildfire</code>, <code>tunnel</code>, <code>decryption</code>) over TCP or SSL/TLS (port 6514).</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H4] Missing Zone Protection Profiles &amp; Incomplete DoS Protection Coverage</h3>
+              <p class="loc"><strong>Location:</strong> Zones (line 874), DoS Rules (line 3108)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><strong>5 active zone(s)</strong> have no Zone Protection Profile: <code>trust, PCPL_Tunnel, VPN-ZONE, SOC, TS-MGMT</code>.</li><li>DoS rule <code>Dos</code> only targets <code>to: multicast</code> with action <code>[&#x27;deny&#x27;]</code>—leaving all unicast WAN/LAN/VPN traffic unprotected.</li><li>Zone Protection profile <code>UnAuth Access</code> uses <code>RED</code> instead of <code>SYN Cookies</code> for TCP-SYN flood mitigation.</li></ul>
+              <p><strong>Impact:</strong> Zones without Zone Protection or DoS rules lack defense against SYN/UDP/ICMP floods, host sweeps, port scans, and session-exhaustion attacks.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Apply hardened Zone Protection Profiles (with SYN Cookies, flood limits, scan blocking, and spoofed/malformed packet drops) to all active zones.</li><li>Ensure DoS Protection rules cover <code>WAN -&gt; LAN</code>, <code>WAN -&gt; WAN</code> (VPN/Portal endpoints), and VPN zones with <code>action: protect</code>.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H5] Deprecated IPSec/IKE Cryptography (`DH Group 2` / `3DES` / `SHA-1`) &amp; Missing Tunnel Monitoring</h3>
+              <p class="loc"><strong>Location:</strong> IKE / IPSec (line 924)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>IKE Gateway <code>to1006</code> has IKEv2 DPD disabled.</li><li>Active IPSec tunnel(s) have <code>tunnel-monitor</code> disabled: <code>Fortigate</code>.</li></ul>
+              <p><strong>Impact:</strong> 1024-bit DH Group 2, 3DES, and SHA-1 are cryptographically weak against modern nation-state and GPU-accelerated attacks; disabled tunnel monitoring delays failover on dead VPN paths.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Upgrade active IKE/IPSec crypto profiles to DH Group 14/19/20, AES-256-GCM/CBC, and SHA-256/384.</li><li>Enable IKEv2 DPD and IPSec Tunnel Monitor on all active site-to-site tunnels.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H6] Time Synchronization (NTP) &amp; Threat/AV Signature Update Cadence Gaps</h3>
+              <p class="loc"><strong>Location:</strong> System / Update Schedule (line 1560)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>NTP uses unauthenticated public pools (<code>pool.ntp.org</code> / <code>in.pool.ntp.org</code>).</li><li>Threat updates set to <code>[&#x27;weekly&#x27;]</code> (best practice: every 30–60 mins).</li><li>Antivirus updates set to <code>[&#x27;weekly&#x27;]</code> (best practice: hourly).</li><li>No WildFire update schedule configured.</li></ul>
+              <p><strong>Impact:</strong> Missing NTP causes clock drift that breaks TLS/IPSec validation and corrupts SIEM log timelines. Weekly or daily threat/AV schedules delay protection against newly released zero-day and CVE signatures.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Configure redundant (preferably internal/authenticated) NTP servers.</li><li>Set Threat/Apps updates to <strong>every 30 minutes</strong>, Antivirus to <strong>hourly</strong>, and WildFire to <strong>every 1–15 minutes</strong>.</li></ul>
+            </div><h2>6. Medium Findings (4)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-med">MEDIUM</span> [M1] Single Point of Failure (High Availability Disabled)</h3>
+              <p class="loc"><strong>Location:</strong> High Availability (line ?)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>High Availability (HA) is <strong>disabled</strong> (Single Point of Failure).</li></ul>
+              <p><strong>Impact:</strong> Missing HA leaves the perimeter as a single point of failure; when enabled without backup links, encryption, or non-preemptive election, a single cable/unit fault can cause flapping or split-brain.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Disable <code>preemptive</code> failover unless specifically required, enable HA1 encryption and <code>heartbeat-backup</code>, and configure <code>ha1-backup</code> (e.g., over MGT).</li><li>Use dedicated RFC 1918/6598 private subnets on HA1/HA2 links rather than public IP ranges (<code>1.1.1.1</code>/<code>2.2.2.1</code>).</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-med">MEDIUM</span> [M2] Security Profile Gaps (Missing WildFire, Disabled Credential Protection, Risky URL Lists)</h3>
+              <p class="loc"><strong>Location:</strong> Profiles / Profile Groups (line 842)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><strong>2 URL Filtering profile(s)</strong> have <code>credential-enforcement</code> disabled.</li><li><code>URL_Allow</code> whitelists <code>[&#x27;https://www.metasploit.com/download&#x27;, &#x27;https://massgrave.dev/&#x27;, &#x27;*.massgrave.dev&#x27;]</code></li></ul>
+              <p><strong>Impact:</strong> Disabled URL credential-enforcement fails to block corporate password submission on phishing sites; missing WildFire skips zero-day malware analysis; risky whitelists expose general users to offensive/piracy domains.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Enable URL <code>credential-enforcement</code> (<code>ip-user</code> or <code>domain-credential-filter</code>) across all user URL profiles.</li><li>Include WildFire Analysis in all Security Profile Groups and remove offensive/activation domains from general corporate allowlists.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-med">MEDIUM</span> [M3] Management Plane Hardening, Password Policy &amp; Public DNS Weaknesses</h3>
+              <p class="loc"><strong>Location:</strong> System / MGT Config (line 3)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>MGT interface has no <code>&lt;permitted-ip&gt;</code> restriction.</li><li>MGT <code>default-gateway</code> (<code>192.168.1.1</code>) is self-referential (equals MGT IP <code>192.168.1.1</code>).</li><li>Internal management profiles allow admin access from any IP: ethernet1/4 (zone <code>trust</code>, profile <code>LAN Mgmt Profile</code>, services=[&#x27;https&#x27;, &#x27;ssh&#x27;]).</li><li>Password complexity (<code>enabled=yes</code>, <code>min-length=8</code>, <code>expiry=None</code>) does not meet 12-char + 4-class + rotation baseline.</li><li>System DNS uses public resolver(s) (<code>8.8.8.8</code> / <code>4.2.2.2</code>).</li></ul>
+              <p><strong>Impact:</strong> Unrestricted internal management interfaces, weak password rotation/complexity, or reliance on public DNS resolvers widen the administrative attack surface and risk leaking internal DNS queries.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Configure explicit <code>&lt;permitted-ip&gt;</code> allowlists on both the MGT interface and internal interface management profiles.</li><li>Enforce &gt;=12-character password complexity across all 4 character classes with 60–90 day rotation and admin lockout.</li><li>Bind an explicit TLS 1.2/1.3 <code>ssl-tls-service-profile</code> to management and use internal enterprise DNS resolvers.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-med">MEDIUM</span> [M4] IP Addressing, Host-Bit CIDRs, BGP Authentication &amp; DHCP Anomalies</h3>
+              <p class="loc"><strong>Location:</strong> Interfaces / Virtual Router / DHCP (line 1274)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Internal/non-WAN interface <code>ethernet1/3.101</code> (zone <code>TS-MGMT</code>) uses <strong>public IP space</strong> <code>172.168.1.1/24</code>.</li><li>Address object <code>Techsec LAN</code> has host bits set in CIDR (<code>192.168.9.1/24</code>).</li><li>Address object <code>10.10.1.2</code> has host bits set in CIDR (<code>10.10.1.2/30</code>).</li><li>Address object <code>PCPL GW internal4</code> has host bits set in CIDR (<code>10.10.1.6/30</code>).</li><li>Address object <code>TS_WAN</code> has host bits set in CIDR (<code>59.152.52.18/29</code>).</li><li>DHCP on <code>ethernet1/3.100</code> uses <code>&lt;unlimited/&gt;</code> lease time.</li><li>DHCP on <code>ethernet1/3.101</code> uses <code>&lt;unlimited/&gt;</code> lease time.</li></ul>
+              <p><strong>Impact:</strong> Using public IP ranges internally causes routing conflicts with real Internet prefixes; unauthenticated BGP sessions risk route injection; unlimited or empty DHCP scopes degrade IPAM hygiene.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Migrate any non-WAN public IP ranges (e.g., <code>172.168.1.0/24</code>) to valid RFC 1918 subnets and fix typo IPs / host-bit CIDRs.</li><li>Configure BGP MD5/TCP-AO peer authentication and bounded DHCP lease timeouts.</li></ul>
+            </div><h2>7. Low Findings (2)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-low">LOW</span> [L1] Configuration Bloat (42.9% Unused Addresses, Empty Zones &amp; Stale Objects)</h3>
+              <p class="loc"><strong>Location:</strong> Addresses / Services / Zones (line 874)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Unused Address Objects: <strong>24 of 56 (42.9%)</strong>.</li><li>Unused Address Groups: <strong>1 of 3 (33.3%)</strong>.</li><li>Unused Custom Services: <strong>2 of 6 (33.3%)</strong>.</li><li>Empty/unused security zones (2): <code>Trunk-Vlan, to_Checkpoint</code>.</li><li>Disabled security rules: <code>Untrust to opsmx, rule1, PCPL Access</code>.</li></ul>
+              <p><strong>Impact:</strong> Large numbers of orphaned objects, empty zones, and disabled rules increase policy review complexity and risk accidental object reuse.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Prune unused address objects, address groups, services, unused certificates, and empty zones/user-groups.</li><li>Remove permanently disabled rules after confirming retirement.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-low">LOW</span> [L2] Missing Policy Documentation (20 of 22 Rules Lack Descriptions)</h3>
+              <p class="loc"><strong>Location:</strong> Security Rules (line 1963)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><strong>20 of 22</strong> security rules have empty <code>&lt;description&gt;</code> fields.</li></ul>
+              <p><strong>Impact:</strong> Undocumented firewall rules make audit traceability, ownership verification, and rule lifecycle retirement difficult.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Populate <code>&lt;description&gt;</code> on all rules with business owner, purpose, and change ticket reference.</li></ul>
+            </div>
+
+  <h2>8. Complete Security Rulebase Analysis Matrix (22 Rules)</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Rule Name</th><th>From → To</th><th>Action</th><th>Source → Dest</th><th>App / Service</th><th>Profiles</th><th>Log Profile</th><th>Audit Verdict</th></tr>
+    </thead>
+    <tbody><tr><td>1<br/><small>L1965–2001</small></td><td><code>Allow_PC_Bypass</code></td><td><code>trust → untrust</code></td><td><strong>ALLOW</strong></td><td><code>Whitelist-IP → any</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>Wazuh_Syslog</code></td><td><span class="sev sev-high">High: No Security Profiles</span></td></tr><tr><td>2<br/><small>L2002–2038</small></td><td><code>Block Malicious IPs</code></td><td><code>untrust → trust</code></td><td><strong>DENY</strong></td><td><code>Blocklist_IPs → any</code></td><td><code>any / service-https</code></td><td><code>None</code></td><td><code>Wazuh_Syslog</code></td><td><span class="sev sev-crit">Bypassed (Svc=service-https)</span></td></tr><tr><td>3<br/><small>L2039–2079</small></td><td><code>Internet to MISP and ToolBoard</code></td><td><code>untrust → trust</code></td><td><strong>ALLOW</strong></td><td><code>IN → 59.152.52.19, 59.152.52.20...</code></td><td><code>any / 8000, Port-80...</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>4<br/><small>L2080–2114</small></td><td><code>Drishti</code></td><td><code>untrust → trust</code></td><td><strong>ALLOW</strong></td><td><code>cloud_ip → 59.152.52.21</code></td><td><code>any / service-https</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>5<br/><small>L2115–2168</small></td><td><code>Untrust to opsmx</code> <em>(disabled)</em></td><td><code>untrust → trust</code></td><td><strong>ALLOW</strong></td><td><code>136.112.144.146, IN → 59.152.52.21</code></td><td><code>any / opsmx, service-http...</code></td><td><code>virus:default, spyware:default, vulnerability:default</code></td><td><code>toSyslog</code></td><td>Disabled</td></tr><tr><td>6<br/><small>L2169–2217</small></td><td><code>SOC-WAN</code></td><td><code>SOC → untrust</code></td><td><strong>ALLOW</strong></td><td><code>SOC-LAN → any</code></td><td><code>any / application-default</code></td><td><code>file-blocking:basic file blocking, virus:default, vulnerability:default</code></td><td><code>toSyslog</code></td><td>Pass / Monitored</td></tr><tr><td>7<br/><small>L2218–2272</small></td><td><code>TS_LAN_to _WAN</code></td><td><code>trust → untrust</code></td><td><strong>ALLOW</strong></td><td><code>Techsec LAN → any</code></td><td><code>any / any</code></td><td><code>file-blocking:basic file blocking, virus:default, vulnerability:strict, url-filtering:URL_Filtering, spyware:default</code></td><td><code>toSyslog</code></td><td><span class="sev sev-med">Medium: Any App/Svc</span></td></tr><tr><td>8<br/><small>L2273–2314</small></td><td><code>Kali-Allow</code></td><td><code>SOC → untrust</code></td><td><strong>ALLOW</strong></td><td><code>192.168.8.55 → any</code></td><td><code>any / any</code></td><td><code>url-filtering:Kali-Allow</code></td><td><code>None</code></td><td><span class="sev sev-med">Medium: Unlogged</span></td></tr><tr><td>9<br/><small>L2315–2353</small></td><td><code>TS-MGMT_TO_TECHSEC_LAN</code></td><td><code>TS-MGMT, trust → trust, TS-MGMT</code></td><td><strong>ALLOW</strong></td><td><code>172.168.1.0_TS-MGMT, Techsec LAN → Techsec LAN, 172.168.1.0_TS-MGMT</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>10<br/><small>L2354–2388</small></td><td><code>Techsec_TO_192.168.8.20-Printer</code></td><td><code>trust → SOC</code></td><td><strong>ALLOW</strong></td><td><code>Techsec LAN → 192.168.8.20-Printer</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>11<br/><small>L2389–2440</small></td><td><code>SOC-WAN-For Kali</code></td><td><code>SOC → untrust</code></td><td><strong>ALLOW</strong></td><td><code>SOC-LAN → any</code></td><td><code>any / application-default</code></td><td><code>file-blocking:basic file blocking, virus:default, vulnerability:default, url-filtering:Kali-Allow</code></td><td><code>toSyslog</code></td><td><span class="sev sev-crit">Shadowed by #6</span></td></tr><tr><td>12<br/><small>L2441–2475</small></td><td><code>TS-MGMT_TO_ALL</code></td><td><code>TS-MGMT → untrust</code></td><td><strong>ALLOW</strong></td><td><code>any → any</code></td><td><code>any / application-default</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>13<br/><small>L2476–2528</small></td><td><code>rule1</code> <em>(disabled)</em></td><td><code>trust → untrust</code></td><td><strong>ALLOW</strong></td><td><code>any → any</code></td><td><code>any / any</code></td><td><code>url-filtering:URL_Filtering, virus:default, vulnerability:default, spyware:default</code></td><td><code>toSyslog</code></td><td>Disabled</td></tr><tr><td>14<br/><small>L2529–2563</small></td><td><code>SOC_TO_PCPL-192.168.0.252</code></td><td><code>SOC → PCPL_Tunnel</code></td><td><strong>ALLOW</strong></td><td><code>SOC-LAN → 192.168.0.252_PCPL_Zabbix</code></td><td><code>any / application-default</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>15<br/><small>L2564–2618</small></td><td><code>SOC-to-TS_LAN</code></td><td><code>SOC → trust</code></td><td><strong>ALLOW</strong></td><td><code>SOC-LAN → 192.168.9.132 - CISO, Add_ON_Server...</code></td><td><code>any / any</code></td><td><code>url-filtering:URL_Filtering, virus:default, spyware:default, vulnerability:default</code></td><td><code>toSyslog</code></td><td><span class="sev sev-med">Medium: Any App/Svc</span></td></tr><tr><td>16<br/><small>L2619–2658</small></td><td><code>TS_PCPL</code></td><td><code>trust, TS-MGMT → PCPL_Tunnel</code></td><td><strong>ALLOW</strong></td><td><code>172.168.1.0_TS-MGMT, Techsec LAN → 192.168.0.0PCPL, 192.168.10.0/24...</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>toSyslog</code></td><td><span class="sev sev-high">High: No Security Profiles</span></td></tr><tr><td>17<br/><small>L2659–2698</small></td><td><code>PCPL_TS</code></td><td><code>PCPL_Tunnel → trust, TS-MGMT</code></td><td><strong>ALLOW</strong></td><td><code>192.168.0.0PCPL, 192.168.10.0/24... → 172.168.1.0_TS-MGMT, Techsec LAN</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>toSyslog</code></td><td><span class="sev sev-high">High: No Security Profiles</span></td></tr><tr><td>18<br/><small>L2699–2734</small></td><td><code>VPN-Policy</code></td><td><code>VPN-ZONE → trust</code></td><td><strong>ALLOW</strong></td><td><code>VPN-Pool → Techsec LAN</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>19<br/><small>L2735–2770</small></td><td><code>VPN-Policy-INTERNET</code></td><td><code>VPN-ZONE → untrust</code></td><td><strong>ALLOW</strong></td><td><code>VPN-Pool → any</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>None</code></td><td><span class="sev sev-high">High: No Profiles &amp; Unlogged</span></td></tr><tr><td>20<br/><small>L2771–2807</small></td><td><code>PCPL Access</code> <em>(disabled)</em></td><td><code>trust → PCPL_Tunnel</code></td><td><strong>ALLOW</strong></td><td><code>10 SERIES, Techsec LAN → any</code></td><td><code>any / any</code></td><td><code>None</code></td><td><code>None</code></td><td>Disabled</td></tr><tr><td>21<br/><small>L2808–2852</small></td><td><code>Block-Malicious-IPs-to-GP</code></td><td><code>untrust → untrust</code></td><td><strong>DROP</strong></td><td><code>panw-bulletproof-ip-list, panw-highrisk-ip-list... → 59.152.52.18</code></td><td><code>any / application-default</code></td><td><code>vulnerability:GP</code></td><td><code>None</code></td><td><span class="sev sev-med">Medium: Unlogged</span></td></tr><tr><td>22<br/><small>L2853–2899</small></td><td><code>GP-Portal-WAN</code></td><td><code>untrust → untrust</code></td><td><strong>ALLOW</strong></td><td><code>IN → 59.152.52.18, VPN-Domain</code></td><td><code>ssl, web-browsing / NAS, service-http...</code></td><td><code>vulnerability:GP</code></td><td><code>None</code></td><td><span class="sev sev-med">Medium: Unlogged</span></td></tr></tbody>
+  </table>
+
+  
+        <h2>9. NAT, PBF, SD-WAN &amp; DoS Summary</h2>
+        <p><strong>Policy Counts:</strong> 9 NAT Rules | 0 PBF Rules | 0 SD-WAN Rules | 1 DoS Rules</p>
+        <table>
+          <thead><tr><th>#</th><th>NAT Name</th><th>Type</th><th>From → To</th><th>Original Dst (Svc)</th><th>Translation</th></tr></thead>
+          <tbody><tr><td>1</td><td><code>opsmx</code></td><td>DNAT</td><td><code>untrust → untrust</code></td><td><code>59.152.52.21 (any)</code></td><td><code>DNAT → 192.168.9.132:5173</code></td></tr><tr><td>2</td><td><code>MISP</code></td><td>DNAT</td><td><code>untrust → untrust</code></td><td><code>59.152.52.20 (any)</code></td><td><code>DNAT → WAZUH:orig</code></td></tr><tr><td>3</td><td><code>ToolBoard</code></td><td>DNAT</td><td><code>untrust → untrust</code></td><td><code>59.152.52.19 (any)</code></td><td><code>DNAT → ToolBoard_192.168.9.209:8000</code></td></tr><tr><td>4</td><td><code>eSSL Server</code></td><td>DNAT</td><td><code>untrust → untrust</code></td><td><code>59.152.52.22 (any)</code></td><td><code>DNAT → eSSL Server:80</code></td></tr><tr><td>5</td><td><code>Drishti360</code></td><td>DNAT</td><td><code>untrust → untrust</code></td><td><code>59.152.52.21 (any)</code></td><td><code>DNAT → 192.168.9.1:443</code></td></tr><tr><td>6</td><td><code>SOC-LAN to WAN</code></td><td>SNAT</td><td><code>SOC → untrust</code></td><td><code>any (any)</code></td><td><code>SNAT → 59.152.52.18/29</code></td></tr><tr><td>7</td><td><code>TS-MGMT_LAN to WAN</code></td><td>SNAT</td><td><code>TS-MGMT → untrust</code></td><td><code>any (any)</code></td><td><code>SNAT → 59.152.52.18/29</code></td></tr><tr><td>8</td><td><code>VPN to WAN</code></td><td>SNAT</td><td><code>VPN-ZONE → untrust</code></td><td><code>any (any)</code></td><td><code>SNAT → 59.152.52.18/29</code></td></tr><tr><td>9</td><td><code>LAN to WAN</code></td><td>SNAT</td><td><code>trust → untrust</code></td><td><code>any (any)</code></td><td><code>SNAT → 59.152.52.18/29</code></td></tr></tbody>
+        </table>
+
+  <h2>10. Prioritized Remediation Roadmap</h2>
+  <h3>Phase 1: Immediate Actions (0–24 Hours)</h3>
+  <ol><li><strong>[C1] Administrative Services or Cleartext SNMPv2c Exposed:</strong> Remove HTTP, HTTPS, SSH, and SNMP from all WAN-facing interface management profiles immediately.</li><li><strong>[C2] Policy Shadowing &amp; Broken Blocklist / EDL Enforcement:</strong> Place all Threat Intelligence EDL, Country-Block, and DNS Sinkhole deny rules at the top of the rulebase (Positions #1–#6) with <code>&lt;source&gt;</code> and <code>&lt;destination&gt;</code> properly oriented.</li><li><strong>[C3] Single-Factor GlobalProtect VPN Without Account Lockout:</strong> Immediately renew/replace any expired or expiring certificates (and use trusted enterprise/public PKI for external portals).</li><li><strong>[C4] Uninspected Allow Rules &amp; Unprotected / Unlogged Inbound DNAT Services:</strong> Attach strict Security Profile Groups (AV, IPS, Anti-Spyware with DNS Sinkhole, File Blocking, WildFire) to all allow rules—especially inbound DNAT and VPN/inter-zone rules.</li></ol>
+  <h3>Phase 2: Short-Term Hardening (1–7 Days)</h3>
+  <ol><li><strong>[H1] SSL/TLS Decryption Trust-Bypass Configuration &amp; Absent Decryption Policy:</strong> Configure a dedicated, untrusted self-signed CA for <code>&lt;forward-untrust-certificate&gt;</code> and never install it in client trust stores.</li><li><strong>[H2] NGFW Operating in Port-Based Mode (16/17 Allow Rules Use `application: any`):</strong> Use PAN-OS Policy Optimizer to transition <code>application: any</code> rules to explicit App-IDs.</li><li><strong>[H3] Telemetry Blind Spots, Missing Default-Rule Logging &amp; Unencrypted/Undefined Log Profiles:</strong> Attach a verified log-forwarding profile (e.g., <code>Rakholi-log forward</code> or TLS syslog) to all security rules with <code>log-end: yes</code>.</li><li><strong>[H4] Missing Zone Protection Profiles &amp; Incomplete DoS Protection Coverage:</strong> Apply hardened Zone Protection Profiles (with SYN Cookies, flood limits, scan blocking, and spoofed/malformed packet drops) to all active zones.</li><li><strong>[H5] Deprecated IPSec/IKE Cryptography (`DH Group 2` / `3DES` / `SHA-1`) &amp; Missing Tunnel Monitoring:</strong> Upgrade active IKE/IPSec crypto profiles to DH Group 14/19/20, AES-256-GCM/CBC, and SHA-256/384.</li><li><strong>[H6] Time Synchronization (NTP) &amp; Threat/AV Signature Update Cadence Gaps:</strong> Configure redundant (preferably internal/authenticated) NTP servers.</li></ol>
+  <h3>Phase 3: Architectural &amp; Hygiene Modernization (7–30 Days)</h3>
+  <ol><li><strong>[M1] Single Point of Failure (High Availability Disabled):</strong> Disable <code>preemptive</code> failover unless specifically required, enable HA1 encryption and <code>heartbeat-backup</code>, and configure <code>ha1-backup</code> (e.g., over MGT).</li><li><strong>[M2] Security Profile Gaps (Missing WildFire, Disabled Credential Protection, Risky URL Lists):</strong> Enable URL <code>credential-enforcement</code> (<code>ip-user</code> or <code>domain-credential-filter</code>) across all user URL profiles.</li><li><strong>[M3] Management Plane Hardening, Password Policy &amp; Public DNS Weaknesses:</strong> Configure explicit <code>&lt;permitted-ip&gt;</code> allowlists on both the MGT interface and internal interface management profiles.</li><li><strong>[M4] IP Addressing, Host-Bit CIDRs, BGP Authentication &amp; DHCP Anomalies:</strong> Migrate any non-WAN public IP ranges (e.g., <code>172.168.1.0/24</code>) to valid RFC 1918 subnets and fix typo IPs / host-bit CIDRs.</li><li><strong>[L1] Configuration Bloat (42.9% Unused Addresses, Empty Zones &amp; Stale Objects):</strong> Prune unused address objects, address groups, services, unused certificates, and empty zones/user-groups.</li><li><strong>[L2] Missing Policy Documentation (20 of 22 Rules Lack Descriptions):</strong> Populate <code>&lt;description&gt;</code> on all rules with business owner, purpose, and change ticket reference.</li></ol>
+</body>
+</html>

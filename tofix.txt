@@ -1,0 +1,269 @@
+config firewall service group
+    edit "NT_Domain_Login"
+        set member "LDAP" "Kerberos" "NetBios" "NT_Domain_Login_Port_1025" "DCE_EndPoint"
+    next
+    edit "Terminal_Services"
+        set member "Terminal_Services_TCP" "Terminal_Services_UDP"
+    next
+    edit "Citrix"
+        set member "Citrix_TCP" "Citrix_UDP" "Citrix_TCP_Session_Reliability"
+    next
+    edit "IRC_Chat"
+        set member "IRC_Chat_194" "IRC_Chat_6666-6670" "IRC_Chat_7000"
+    next
+    edit "DNS_Name_Service"
+        set member "DNS_Name_Service_TCP" "DNS_Name_Service_UDP"
+    next
+    edit "FTP_All"
+        set member "FTP_Data" "FTP_Control"
+    next
+    edit "IKE"
+        set member "IKE_Key_Exchange" "IKE_Traversal"
+    next
+    edit "ICMP"
+        set member "Echo_Reply" "Destination_Unreachable" "Source_Quench" "Redirect" "Echo" "Router_Advertisement" "Router_Solicitation" "Time_Exceeded" "Parameter_ProblemIPv4" "Timestamp" "Timestamp_Reply" "Information_Request" "Information_Reply" "Address_Mask_Request" "Address_Mask_Reply" "Traceroute" "Datagram_Conversion_Error" "Mobile_Host_Redirect" "Mobile_Registration_Request" "Mobile_Registration_Reply" "Alternative_Address_for_Host" "Destination_Unreachable_Group" "Redirect_Group" "Time_Exceeded_Group" "Parameter_Problem_Group"
+    next
+    edit "Ping"
+        set member "Ping_0" "Ping_8"
+    next
+    edit "Kerberos"
+        set member "Kerberos_TCP" "Kerberos_UDP"
+    next
+    edit "NetBios"
+        set member "NetBios_NS_TCP" "NetBios_NS_UDP" "NetBios_DGM_TCP" "NetBios_DGM_UDP" "NetBios_SSN_TCP" "NetBios_SSN_UDP" "SMB"
+    next
+    edit "NFS"
+        set member "NFS_TCP" "NFS_UDP"
+    next
+    edit "Syslog"
+        set member "Syslog_TCP" "Syslog_UDP"
+    next
+    edit "VOIP"
+        set member "H323_Call_Signaling" "H323_Gatekeeper_Discovery" "H323_Gatekeeper_RAS" "MGCP_TCP" "MGCP_UDP" "SIP" "Skinny" "T120_Whiteboard+A43"
+    next
+    edit "PC_Anywhere"
+        set member "PC_Anywhere_TCP" "PC_Anywhere_UDP"
+    next
+    edit "Timbuktu"
+        set member "Timbuktu_TCP_407" "Timbuktu_UDP_407" "Timbuktu_TCP_1417-1420" "Timbuktu_UDP_1419"
+    next
+    edit "Streaming_media"
+        set member "RTSP" "PNA" "MMS" "MSN"
+    next
+    edit "RTSP"
+        set member "RTSP_TCP" "RTSP_UDP"
+    next
+    edit "MMS"
+        set member "MMS_TCP" "MMS_UDP"
+    next
+    edit "MSN"
+        set member "MSN_TCP" "MSN_UDP"
+    next
+    edit "Yahoo_Messenger"
+        set member "Yahoo_Messenger_TCP" "Yahoo_Messenger_UDP"
+    next
+    edit "VNC"
+        set member "VNC_5500" "VNC_5800" "VNC_5900"
+    next
+    edit "P2P_Services"
+        set member "Edonkey" "WinMX" "Kazaa___FastTrack" "iMesh" "Direct_Connect" "BearShare"
+    next
+    edit "Edonkey"
+        set member "Edonkey_TCP" "Edonkey_UDP"
+    next
+    edit "WinMX"
+        set member "WinMX_TCP_6699" "WinMX_TCP_7729-7735" "WinMX_UDP_6257"
+    next
+    edit "IGMP"
+        set member "Membership_Query" "V2_Membership_Report" "Leave_Group" "V3_Membership_Report"
+    next
+    edit "ShoreTel"
+        set member "ShoreTel_Call_Control" "ShoreTel_RTP" "ShoreTel_IP_Phone_Control_2427" "ShoreTel_IP_Phone_Control_2727"
+    next
+    edit "Tivo_Services"
+        set member "Tivo_TCP_Beacon" "Tivo_UDP_Beacon" "Tivo_TCP_Data" "Tivo_TCP_Desktop_8101_8102" "Tivo_TCP_Desktop_8200"
+    next
+    edit "Allowed_Lan_services"
+        set member "HTTP" "HTTPS" "Telnet" "Citrix" "Citrix_TCP" "Citrix_UDP" "DNS_Name_Service" "FTP" "ICMP" "RTSP_TCP" "RTSP_UDP" "Port_8008" "SQL_1433-1434" "Port-2008" "Port_-_88" "TCP_8080" "Citrix_TCP_Session_Reliability" "Groupwise_1677" "Groupwise_Messenger_8300" "Hyperion_-_19000" "IFCOTOKYO_Port_8700" "PMS_Port_-_3000" "Port_9090_Accounts" "Port_9092_Accounts" "Port_-_8085" "TCP-2095" "UDP_500" "UDP_4500" "SAP_internet_site" "PORT_990" "PORT_21" "PORT_22" "TCP-48215" "TCP_2095" "NAS3260" "TCP_81_SAP_HR" "TCP-9998" "Ltindia_servicedesk" "Port-7778" "BSNL_9080" "infotech_web_appl" "IPH_VPN" "Port_4777" "TCP-7001" "TCP_8089" "TCP_2096" "TCP_8082" "TCP5555_L&T_Infra_CRM_Investor" "UDP" "TCP-1000HPDRV" "TCP_8081" "IBM_VPN_TCP" "IBM_VPN_UDP" "cwc.gov.in" "TCP_8002" "TCP_8403" "TCP_9091" "TCP_85" "TCL_8000" "TCP_1024" "SFTP_22" "TCP_5500" "TCP_5510" "TCP_514" "UDP_514"
+    next
+    edit "SQL"
+        set member "SQL_1433-1434"
+    next
+    edit "Interwise_E-meeting"
+        set member "Interwise_1107-1108" "Interwise_1123"
+    next
+    edit "Lifesize_VC"
+        set member "Ping" "Netmeeting_1720" "UDP_5060" "TCP_60000_-_64999" "UDP_60000-64999" "TCP_5060"
+    next
+    edit "MS_VPN_Services"
+        set member "MS_VNC"
+    next
+    edit "MSVPN_Services"
+        set member "MS_VPN_Services"
+    next
+    edit "Block_Http_&_https"
+        set member "HTTP" "HTTPS"
+    next
+    edit "VPN_for_Deloitte"
+        set member "IKE_Key_Exchange" "Port_1723" "Port_1701" "Port_UDP_4500" "UDP_10001"
+    next
+    edit "GICL_VPN"
+        set member "UDP_500" "UDP_10000" "UDP_4500"
+    next
+    edit "CIBIL_VPN"
+        set member "IKE_Key_Exchange" "IKE_Traversal" "TCP-17507" "TCP-7506"
+    next
+    edit "Allowed_LAN_Services4"
+        set member "Ltindia_servicedesk" "Port-7778" "Port_4777" "IBM_VPN_TCP" "IBM_VPN_UDP"
+    next
+    edit "AD_Directory_Services"
+        set member "LDAP" "LDAPS" "NTP" "DNS_Name_Service" "Kerberos" "DCE_EndPoint" "LDAP_UDP" "Host_Name_Server" "AD_NetBios_Services" "RPC_Services" "RPC_Services_IANA"
+    next
+    edit "AD_Server"
+        set member "DCE_EndPoint" "AD_NetBios_Services"
+    next
+    edit "Host_Name_Server"
+        set member "Host_Name_Server_TCP" "Host_Name_Server_UDP"
+    next
+    edit "AD_NetBios_Services"
+        set member "SMB" "NetBios_TCP" "NetBios_UDP"
+    next
+    edit "AirtelTele"
+        set member "LDAP" "H323_Call_Signaling" "H323_Gatekeeper_RAS" "TCP_Signaling" "UDP_Media" "XMPP"
+    next
+    edit "Aruba_RAP"
+        set member "NTP" "TFTP" "FTP_Data" "FTP_Control" "ICMP" "Ping" "UDP_500" "UDP_4500" "Syslogaruba" "PAPIaruba" "GREaruba" "DHCP_UDP_67-68"
+    next
+    edit "Aruba_RAP_Services"
+        set member "Aruba_RAP"
+    next
+    edit "PTZCAM_Services"
+        set member "HTTP" "HTTPS"
+    next
+    edit "8thVC_Services"
+        set member "Lifesize_VC"
+    next
+    edit "4thVC_Services"
+        set member "Lifesize_VC"
+    next
+    edit "GroundVC_Services"
+        set member "Lifesize_VC"
+    next
+    edit "9thVC_Services"
+        set member "Lifesize_VC"
+    next
+    edit "Spark_POC_Services"
+        set member "ICMP" "Ping" "Port_9090_Accounts"
+    next
+    edit "Druva_POC_Services"
+        set member "6065_Druva"
+    next
+    edit "Druva__Services"
+        set member "ICMP" "Echo_Reply" "Ping" "6065_Druva" "6061-dhruba"
+    next
+    edit "Metro_webserver_Services"
+        set member "HTTP" "Ping"
+    next
+    edit "24frame-services"
+        set member "HTTP" "RDP" "TCP_8080"
+    next
+    edit "Apple_Facetime"
+        set member "Apple_Facetime-3497" "Apple_Facetime-5223" "Apple_Facetime-16384-7" "Apple_Facetime-16393-2"
+    next
+    edit "SPARKPOC_Services"
+        set member "Spark_POC_Services"
+    next
+    edit "SSl_VPN_F5POC_Services"
+        set member "HTTP" "HTTPS"
+    next
+    edit "Bloomberg"
+        set member "Bloomberg_UDP_-_48129-48137" "Bloomberg_-_8194-8395" "Bloomberg_-_1024-5000"
+    next
+    edit "Geojit_Terminal_Services"
+        set member "Terminal_Services" "Citrix"
+    next
+    edit "Management_Services"
+        set member "HTTP_Management" "HTTPS_Management" "SNMP" "SSH" "Ping_0" "Ping_8"
+    next
+    edit "LTMF_Allowed_LAN_services"
+        set member "NOW_EMS_56000" "NOW_EMS_64102" "NOW_EMS_65000" "NOW_EMS_35000" "NOW_EMS_35010"
+    next
+    edit "UPASS_Allowed_LAN_Services"
+        set member "tcp-12000" "tcp-22000"
+    next
+    edit "Geojit_VPN"
+        set member "HTTPS" "SSH" "ESP_IPSec" "IKE" "Ping" "UDP_500" "UDP_4500"
+    next
+    edit "Polycom_VC_Services"
+        set member "Ping" "H323_Call_Signaling" "H323_Gatekeeper_Discovery" "H323_Gatekeeper_RAS" "SIP" "TCP_5060" "Polycom_TCP" "Polycom_UDP"
+    next
+    edit "ICMPv6"
+        set member "Destination_Unreachable_IPv6" "Packet_Too_Big" "Time_Exceeded_IPv6" "Parameter_Problem" "Echo_IPv6" "Echo_Reply_IPv6" "Multicast_Listener_Query_IPv6" "Multicast_Listener_Report_IPv6" "Multicast_Listener_Done_IPv6" "Router_Renumbering_IPv6" "ICMP_Node_Information_Query_IPv6" "ICMP_Node_Information_Response_IPv6" "Inverse_Neighbor_Discovery_Solicitation_Message_IPv6" "Inverse_Neighbor_Discovery_Advertisement_Message_IPv6" "Version_2_Multicast_Listener_Report_IPv6" "Home_Agent_Address_Discovery_Request_Message_IPv6" "Home_Agent_Address_Discovery_Reply_Message_IPv6" "Mobile_Prefix_Solicitation_IPv6" "Mobile_Prefix_Advertisement_IPv6" "Certification_Path_Solicitation_Message_IPv6" "Certification_Path_Advertisement_Msg_IPv6" "ICMP_messages_utilized_IPv6" "Multicast_Router_Advertisement_IPv6" "Multicast_Router_Solicitation_IPv6" "Multicast_Router_Termination_IPv6" "FMIPv6_Messages_IPv6" "RPL_Control_Message_IPv6" "Destination_Unreachable_IPv6_Group" "Time_Exceeded_IPv6_Group" "Parameter_Problem_IPv6_Group" "Router_Renumbering_IPv6_Group" "ICMP_Node_Information_Query_IPv6_Group" "ICMP_Node_Information_Response_IPv6_Group"
+    next
+    edit "Neighbor_Discovery"
+        set member "Router_Solicitation_IPv6" "Router_Advertisement_IPv6" "Neighbor_Solicitation" "Neighbor_Advertisement" "Redirect_IPv6"
+    next
+    edit "Ping6"
+        set member "Ping6_128" "Ping6_129"
+    next
+    edit "AWS_Services"
+        set member "HTTP" "HTTPS" "SSH" "Ping" "RDP" "SQL*Net"
+    next
+    edit "AWS_DMS_UAT"
+        set member "HTTPS" "TCP_8080" "TCP_9990"
+    next
+    edit "AWS_BRS_UAT"
+        set member "TCP_8080" "TCP_3306"
+    next
+    edit "Oracle_Cloud_DB"
+        set member "HTTP" "HTTPS" "SQL*Net" "TCP_5500" "TCP_5510"
+    next
+    edit "Oracle_Cloud_Service"
+        set member "SSH" "Ping"
+    next
+    edit "AWS_BRS_PROD"
+        set member "HTTPS" "SSH" "TCP_8080" "TCP_8443"
+    next
+    edit "Zscaler_Allowed_Services"
+        set member "HTTP" "HTTPS" "ICMP"
+    next
+    edit "SIP_GROUP"
+        set member "SIP_UDP" "SIP_TCP"
+    next
+    edit "CAMSWrapper_Allowed"
+        set member "HTTP" "HTTPS" "SMTP_Send_E-Mail" "ICMP" "TCP_8080" "TCP_89"
+    next
+    edit "Destination_Unreachable_Group"
+        set member "Comm_Dst_Host_Admin_Prohibited" "Dst_Network_Unreachable" "Dst_Host_Unreachable" "Communication_Admin_Prohibited"
+    next
+    edit "Redirect_Group"
+        set member "Redr_Datagram_for_the_Host" "Redr_Datagram_for_Service_and_Network" "Redr_Datagram_for_Service_and_Host"
+    next
+    edit "Time_Exceeded_Group"
+        set member "Fragment_Reassembly_Time_Exceeded"
+    next
+    edit "Parameter_Problem_Group"
+        set member "Missing_a_Required_Option" "Bad_Length"
+    next
+    edit "Destination_Unreachable_IPv6_Group"
+        set member "Commu_Dstination_Admin_Prohibited" "Beyond_Scope_of_Source_Address" "Address_Unreachable" "Port_Unreachable_IPv6" "Src_Address_Failed_Ingress_Egress" "Reject_Route_to_Destination" "Error_in_Source_Routing_Header"
+    next
+    edit "Time_Exceeded_IPv6_Group"
+        set member "Frgm_Reassembly_Time_Exceeded_IPv6"
+    next
+    edit "Parameter_Problem_IPv6_Group"
+        set member "Unrecg_Next_Header_Type_Encount" "Unrecg_IPv6_Operation_Encount"
+    next
+    edit "Router_Renumbering_IPv6_Group"
+        set member "Router_Renumbering_Result_IPv6" "Sequence_Number_Reset_IPv6"
+    next
+    edit "ICMP_Node_Information_Query_IPv6_Group"
+        set member "contain_empty_name_IPv6" "contain_IPv4_address_IPv6"
+    next
+    edit "ICMP_Node_Information_Response_IPv6_Group"
+        set member "Responder_refuses_IPv6" "Qtype_of_the_Query_is_unknown_IPv6"
+    next
+    edit "Idle_HF"
+        set member "HTTP" "HTTPS" "LDAP" "LDAPS" "NTP" "SNMP" "DNS_Name_Service_TCP" "DNS_Name_Service_UDP" "FTP_All" "Echo_Reply" "Destination_Unreachable" "Source_Quench" "Redirect" "Echo" "Router_Advertisement" "Router_Solicitation" "Time_Exceeded" "Squid" "Radius" "DRP"
+    next
+end

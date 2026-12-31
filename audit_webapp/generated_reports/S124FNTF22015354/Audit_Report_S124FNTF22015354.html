@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Switch Audit Report — S124FNTF22015354</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm 12mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "S124FNTF22015354 Switch Security Audit Report — Confidential";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.3pt; line-height: 1.46; color: #1e293b; margin: 0; padding: 0; }
+  .cover-banner { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #ffffff; padding: 18px 22px; border-radius: 8px; margin-bottom: 14px; }
+  .cover-banner .eyebrow { font-size: 8pt; text-transform: uppercase; letter-spacing: 1.4px; color: #99f6e4; font-weight: 600; margin-bottom: 4px; }
+  .cover-banner h1 { margin: 0 0 6px 0; font-size: 17pt; color: #ffffff; }
+  .cover-banner .sub { font-size: 9pt; color: #cbd5e1; margin: 0; }
+  h2 { font-size: 12.5pt; color: #0f172a; border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; margin: 16px 0 8px 0; page-break-after: avoid; }
+  h3 { font-size: 10.2pt; color: #0f766e; margin: 10px 0 4px 0; page-break-after: avoid; }
+  p, ul, ol { margin: 4px 0 7px 0; }
+  li { margin-bottom: 2.5px; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 8.2pt; background: #f1f5f9; color: #0f172a; padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0 12px 0; font-size: 7.9pt; }
+  th { background: #0f172a; color: #ffffff; font-weight: 600; text-align: left; padding: 5px; border: 1px solid #1e293b; }
+  td { padding: 4px 5px; border: 1px solid #cbd5e1; vertical-align: top; word-break: break-word; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr { page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  .callout-caution { background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; border-radius: 6px; padding: 10px 14px; margin: 10px 0 12px 0; page-break-inside: avoid; }
+  .callout-title { color: #991b1b; font-weight: 700; font-size: 9.5pt; margin-bottom: 5px; }
+  .finding-card { border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px; margin-bottom: 9px; background: #ffffff; page-break-inside: avoid; }
+  .finding-card .loc { color: #475569; font-size: 8.6pt; }
+  .diagram-card { border: 1px solid #e2e8f0; background: #ffffff; border-radius: 8px; padding: 10px 12px; margin: 8px 0 12px 0; page-break-inside: avoid; }
+  .diagram-title { font-size: 9.5pt; font-weight: 700; color: #0f172a; margin-bottom: 6px; text-align: center; }
+  .pie-wrap { display: flex; align-items: center; justify-content: center; gap: 26px; }
+  .pie-legend { display: flex; flex-direction: column; gap: 6px; font-size: 9pt; }
+  .leg-item { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .sev { display: inline-block; font-size: 6.8pt; font-weight: 700; padding: 1px 5px; border-radius: 3px; color: #ffffff; vertical-align: middle; margin-right: 3px; }
+  .sev-crit { background: #dc2626; }
+  .sev-high { background: #ea580c; }
+  .sev-med  { background: #d97706; }
+  .sev-low  { background: #2563eb; }
+  .sev-ok   { background: #16a34a; }
+</style>
+</head>
+<body>
+  <div class="cover-banner">
+    <div class="eyebrow">Network Switch Security &amp; Configuration Audit</div>
+    <h1>S124FNTF22015354 — Switch Security Audit Report</h1>
+    <p class="sub">File: S124FNTF22015354_19700831.conf (842 lines) &nbsp;|&nbsp; Platform: FortiSwitch (FortiSwitchOS) &nbsp;|&nbsp; OS: S124FN-7.00-FW-build071-220304 &nbsp;|&nbsp; Date: December 16, 2026</p>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  
+<div class="diagram-card">
+  <div class="diagram-title">Security Findings by Severity (7 Total)</div>
+  <div class="pie-wrap">
+    <svg viewBox="0 0 240 240" width="205" height="205" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 120.00,120.00 L 120.00,24.00 A 96.00,96.00 0 0,1 195.06,60.14 Z" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 195.06,60.14 A 96.00,96.00 0 1,1 26.41,141.36 Z" fill="#ea580c" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 26.41,141.36 A 96.00,96.00 0 0,1 44.94,60.14 Z" fill="#d97706" stroke="#ffffff" stroke-width="2"/><path d="M 120.00,120.00 L 44.94,60.14 A 96.00,96.00 0 0,1 120.00,24.00 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="120.0" cy="120.0" r="45" fill="#ffffff"/>
+      <text x="120.0" y="116.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">7</text>
+      <text x="120.0" y="135.0" text-anchor="middle" font-size="11" fill="#475569">Findings</text>
+    </svg>
+    <div class="pie-legend">
+      <div class="leg-item"><span class="dot" style="background:#dc2626"></span><strong>Critical:</strong> 1 (14.3%)</div><div class="leg-item"><span class="dot" style="background:#ea580c"></span><strong>High:</strong> 4 (57.1%)</div><div class="leg-item"><span class="dot" style="background:#d97706"></span><strong>Medium:</strong> 1 (14.3%)</div><div class="leg-item"><span class="dot" style="background:#2563eb"></span><strong>Low / Hygiene:</strong> 1 (14.3%)</div>
+    </div>
+  </div>
+</div>
+  
+        <div class="callout-caution">
+          <div class="callout-title">CAUTION — Most Urgent Switch Risks Requiring Immediate Attention</div>
+          <ol><li><strong>[C1] Management Plane Exposure (Cleartext HTTP/Telnet, Unrestricted Admins or Excessive Timeout):</strong> Cleartext HTTP/Telnet exposes admin credentials on the wire; admin accounts without <code>trusthost</code> allow login attempts from any reachable subnet.</li><li><strong>[H1] Missing Password Complexity Policy and/or Centralized AAA (TACACS+/RADIUS):</strong> Without an enforced password policy and centralized AAA, admins rely on static local passwords without complexity enforcement, central revocation, or MFA.</li><li><strong>[H2] Layer 2 VLAN Hopping Risks (Default VLAN 1 &amp; Unpruned Trunks):</strong> Using default VLAN 1 on active/native ports and allowing all VLANs across trunks increases lateral blast radius and enables 802.1Q VLAN-hopping attacks.</li><li><strong>[H3] Spanning Tree Protocol (STP) Loop &amp; Root-Hijack Risks:</strong> Disabling STP or omitting BPDU Guard/Root Guard allows rogue switches or loops on edge ports to crash the L2 broadcast domain or hijack the STP root bridge.</li></ol>
+        </div>
+
+  <h2>2. Device Profile &amp; Control Plane Posture</h2>
+  <table>
+    <thead><tr><th>Parameter</th><th>Detected Configuration</th><th>Audit Notes</th></tr></thead>
+    <tbody><tr><td><strong>Hostname / Vendor</strong></td><td><code>S124FNTF22015354</code> / <code>FortiSwitch (FortiSwitchOS)</code></td><td>OS: S124FN-7.00-FW-build071-220304</td></tr><tr><td><strong>AAA &amp; Authentication</strong></td><td><code>aaa new-model</code>: <code>False</code> | External TACACS/RADIUS: <code>False</code></td><td>Password Enc: False</td></tr><tr><td><strong>Remote Management</strong></td><td>SSHv2: <code>True</code> | HTTP: <code>False</code> | HTTPS: <code>True</code></td><td>HTTP ACL: False</td></tr><tr><td><strong>SNMP Posture</strong></td><td>v1/v2c Communities: <code>0</code> | SNMPv3 Users: <code>0</code></td><td>Compliant</td></tr><tr><td><strong>Spanning Tree (STP)</strong></td><td>Mode: <code>Enabled</code></td><td>Global BPDU Guard Default: False</td></tr><tr><td><strong>First-Hop L2 Security</strong></td><td>DHCP Snooping: <code>False</code> | DAI: <code>False</code></td><td>Access: 27 | Trunks: 1</td></tr><tr><td><strong>NTP &amp; Syslog Telemetry</strong></td><td>NTP: <code>ntp1.fortinet.net, ntp2.fortinet.net</code> (Auth: False)</td><td>Syslog: 192.168.9.208 | Timestamps: True</td></tr><tr><td><strong>Banners &amp; Discovery</strong></td><td>Login Banner: <code>False</code></td><td>CDP Disabled Globally: True</td></tr></tbody>
+  </table>
+
+  <h2>3. Switch Architecture, VTY Lines &amp; VLANs</h2>
+  
+<div class="diagram-card">
+  <div class="diagram-title">S124FNTF22015354 Switch Architecture &amp; Security Posture</div>
+  <svg viewBox="0 0 860 216" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+    <g><line x1="240" y1="58" x2="355" y2="110" stroke="#94a3b8" stroke-width="1.8"/><line x1="240" y1="158" x2="355" y2="110" stroke="#94a3b8" stroke-width="1.8"/><line x1="620" y1="58" x2="505" y2="110" stroke="#94a3b8" stroke-width="1.8"/><line x1="620" y1="158" x2="505" y2="110" stroke="#94a3b8" stroke-width="1.8"/></g>
+    <rect x="355" y="68" width="150" height="84" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="2"/><text x="430" y="99" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">S124FNTF22015354</text><text x="430" y="117" text-anchor="middle" fill="#93c5fd" font-size="10">FortiSwitch (FortiSwitchOS)</text><text x="430" y="133" text-anchor="middle" fill="#cbd5e1" font-size="9.5">30/30 Active Ports</text>
+    <rect x="20" y="26" width="220" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><text x="130" y="47" text-anchor="middle" fill="#1e40af" font-size="11.5" font-weight="700">Access Ports</text><text x="130" y="64" text-anchor="middle" fill="#334155" font-size="10">27 active</text><text x="130" y="79" text-anchor="middle" fill="#475569" font-size="9.2">BPDU Guard Def: No</text><rect x="20" y="126" width="220" height="64" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/><text x="130" y="147" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="700">Trunk / Uplinks</text><text x="130" y="164" text-anchor="middle" fill="#334155" font-size="10">1 active</text><text x="130" y="179" text-anchor="middle" fill="#475569" font-size="9.2">STP: Enabled</text><rect x="620" y="26" width="220" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/><text x="730" y="47" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700">SVIs / L3 Interfaces</text><text x="730" y="64" text-anchor="middle" fill="#334155" font-size="10">1 SVIs | 2 VLANs</text><text x="730" y="79" text-anchor="middle" fill="#475569" font-size="9.2">DHCP Snoop: Off | DAI: Off</text><rect x="620" y="126" width="220" height="64" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/><text x="730" y="147" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">Mgmt &amp; Telemetry</text><text x="730" y="164" text-anchor="middle" fill="#334155" font-size="10">AAA: No | SSHv2: Yes</text><text x="730" y="179" text-anchor="middle" fill="#475569" font-size="9.2">NTP: 2 | Syslog: 1</text>
+  </svg>
+</div>
+  
+        <h3>3.1 Console &amp; VTY Line Posture</h3>
+        <table>
+          <thead><tr><th>Line</th><th>Transport Input</th><th>Access-Class ACL</th><th>Login Mode</th><th>Exec-Timeout</th></tr></thead>
+          <tbody><tr><td><code>admin:admin</code></td><td><code>HTTPS:443 / SSH</code></td><td><code>NONE</code></td><td><code>super_admin</code></td><td><code>(5, 0)</code></td></tr><tr><td><code>admin:tsadmin</code></td><td><code>HTTPS:443 / SSH</code></td><td><code>NONE</code></td><td><code>super_admin</code></td><td><code>(5, 0)</code></td></tr></tbody>
+        </table>
+  
+        <h3>3.2 Defined VLANs (2)</h3>
+        <table>
+          <thead><tr><th>VLAN ID</th><th>Name</th><th>Audit Note</th></tr></thead>
+          <tbody><tr><td><code>100</code></td><td>SOC-User</td><td>Standard VLAN</td></tr><tr><td><code>101</code></td><td>TS-MGMT</td><td>Standard VLAN</td></tr></tbody>
+        </table>
+
+  
+  <h2>4. CIS Benchmark Comparison — CIS Fortinet Benchmark &amp; L2 Switch Baseline (FortiSwitchOS)</h2>
+  <div class="diagram-card" style="padding:10px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px;">
+      <div><strong>CIS Compliance Score:</strong> <span style="font-size:13pt;font-weight:700;color:#dc2626;">39%</span></div>
+      <div style="font-size:8.6pt;">
+        <span class="sev sev-ok">PASS: 3</span>
+        <span class="sev sev-med">PARTIAL: 5</span>
+        <span class="sev sev-crit">FAIL: 6</span>
+        <span class="sev" style="background:#64748b;">N/A: 0</span>
+      </div>
+    </div>
+    <div style="height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+      <div style="width:39%;height:100%;background:#dc2626;"></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Control</th><th>Section</th><th>CIS Benchmark Requirement</th><th>Observed Configuration</th><th>Status</th><th>Remediation</th></tr></thead>
+    <tbody><tr><td><code>CIS-1.1</code><br/><small>L1</small></td><td>1. Network &amp; DNS</td><td><strong>Ensure internal DNS servers are configured</strong><br/><small>Primary &amp; secondary internal DNS configured (<code>config system dns</code>)</small></td><td>Primary=208.91.112.53, Secondary=208.91.112.52</td><td><span class="sev sev-ok">PASS</span></td><td>Compliant</td></tr><tr><td><code>CIS-1.2</code><br/><small>L1</small></td><td>1. Management Plane</td><td><strong>Disable cleartext HTTP &amp; Telnet on management interfaces</strong><br/><small><code>allowaccess</code> permits <code>https</code> / <code>ssh</code> only (no <code>http</code> or <code>telnet</code>)</small></td><td>HTTP &amp; Telnet disabled on all <code>system interface</code> entries</td><td><span class="sev sev-ok">PASS</span></td><td>Compliant</td></tr><tr><td><code>CIS-1.3</code><br/><small>L1</small></td><td>1. Management Plane</td><td><strong>Restrict administrator logins using trusted hosts</strong><br/><small>All admin accounts define <code>set trusthost1..N</code></small></td><td>2/2 admin(s) lack <code>trusthost</code></td><td><span class="sev sev-crit">FAIL</span></td><td>Configure <code>set trusthost1..N</code> on every <code>system admin</code> account.</td></tr><tr><td><code>CIS-2.1</code><br/><small>L1</small></td><td>2. System Hardening</td><td><strong>Enable pre-login / post-login legal warning banners</strong><br/><small><code>pre-login-banner</code> and/or <code>post-login-banner</code> enabled</small></td><td>pre-login=disable, post-login=disable</td><td><span class="sev sev-crit">FAIL</span></td><td>Enable <code>pre-login-banner</code> with an authorized-use notice.</td></tr><tr><td><code>CIS-2.2</code><br/><small>L1</small></td><td>2. System Hardening</td><td><strong>Enforce admin idle timeout &lt;= 15m and TLS 1.2/1.3 only</strong><br/><small><code>admintimeout</code> 1–15 min and <code>admin-https-ssl-versions</code> &gt;= TLS 1.2</small></td><td><code>admintimeout</code>=5m, SSL versions=<code>tlsv1-1 tlsv1-2 tlsv1-3</code></td><td><span class="sev sev-med">PARTIAL</span></td><td>Set <code>admintimeout 10</code> and <code>set admin-https-ssl-versions tlsv1-2 tlsv1-3</code>.</td></tr><tr><td><code>CIS-2.3</code><br/><small>L1</small></td><td>2. System Hardening</td><td><strong>Enable admin lockout threshold, strong-crypto &amp; disable SSHv1</strong><br/><small><code>admin-lockout-threshold</code> &gt; 0, <code>admin-ssh-v1 disable</code>, <code>strong-crypto enable</code></small></td><td>lockout=3, ssh-v1=disable, strong-crypto=enable</td><td><span class="sev sev-ok">PASS</span></td><td>Compliant</td></tr><tr><td><code>CIS-2.4</code><br/><small>L1</small></td><td>2. Auth &amp; AAA</td><td><strong>Enable local password complexity policy</strong><br/><small><code>config system password-policy</code> enabled (<code>minimum-length &gt;= 12</code>)</small></td><td>status=not configured</td><td><span class="sev sev-crit">FAIL</span></td><td>Enable <code>config system password-policy</code> with complexity and length &gt;= 12.</td></tr><tr><td><code>CIS-2.5</code><br/><small>L2</small></td><td>2. Auth &amp; AAA</td><td><strong>Integrate centralized AAA (TACACS+ / RADIUS / LDAP)</strong><br/><small>External TACACS+/RADIUS/LDAP server configured</small></td><td>Local authentication only (no TACACS+/RADIUS/LDAP)</td><td><span class="sev sev-crit">FAIL</span></td><td>Configure <code>config user tacacs+</code> or <code>config user radius</code> with MFA.</td></tr><tr><td><code>CIS-3.1</code><br/><small>L1</small></td><td>3. SNMP</td><td><strong>Disable SNMPv1/v2c communities and require SNMPv3 authPriv</strong><br/><small>SNMP disabled or SNMPv3 <code>authPriv</code> only (no v1/v2c communities)</small></td><td>SNMP=disabled, v1/v2c communities=1, v3 users=0</td><td><span class="sev sev-med">PARTIAL</span></td><td>Remove all <code>config system snmp community</code> entries; use SNMPv3 <code>authPriv</code> if needed.</td></tr><tr><td><code>CIS-4.1</code><br/><small>L1</small></td><td>4. Time &amp; Logging</td><td><strong>Configure authenticated enterprise NTP synchronization</strong><br/><small><code>ntpsync enable</code> and <code>authentication enable</code> with enterprise NTP servers</small></td><td>ntpsync=True, auth=False, servers=ntp1.fortinet.net, ntp2.fortinet.net</td><td><span class="sev sev-med">PARTIAL</span></td><td>Enable <code>set authentication enable</code> in <code>config system ntp</code> with internal NTP servers.</td></tr><tr><td><code>CIS-4.2</code><br/><small>L1</small></td><td>4. Time &amp; Logging</td><td><strong>Forward encrypted unthrottled Syslog to SIEM</strong><br/><small>Syslog enabled with TLS (<code>enc-algorithm</code>) and <code>severity information</code></small></td><td>enabled=True, server=192.168.9.208, mode=udp, enc=disable, filter=alert</td><td><span class="sev sev-med">PARTIAL</span></td><td>Set <code>mode reliable</code>, <code>enc-algorithm high</code>, and <code>config log syslogd filter</code> <code>severity information</code>.</td></tr><tr><td><code>CIS-5.1</code><br/><small>L1</small></td><td>5. L2 Switch Security</td><td><strong>Eliminate default VLAN 1 access/native ports &amp; prune trunks</strong><br/><small>No active/native ports on VLAN 1; trunks prune <code>allowed-vlans</code></small></td><td>VLAN-1 ports=26, unpruned trunks=1</td><td><span class="sev sev-crit">FAIL</span></td><td>Move active ports off VLAN 1, shut unused ports, and prune <code>allowed-vlans</code> on trunks.</td></tr><tr><td><code>CIS-5.2</code><br/><small>L1</small></td><td>5. L2 Switch Security</td><td><strong>Enable STP with BPDU Guard on edge ports &amp; Root Guard on uplinks</strong><br/><small>Global STP enabled, <code>stp-bpdu-guard</code> on access ports, <code>stp-root-guard</code> on downstream trunks</small></td><td>STP=enabled, missing BPDU Guard=27/27, Root Guard=No</td><td><span class="sev sev-med">PARTIAL</span></td><td>Enable <code>stp-bpdu-guard enabled</code> on access ports and <code>stp-root-guard enabled</code> on trunks.</td></tr><tr><td><code>CIS-5.3</code><br/><small>L2</small></td><td>5. L2 Switch Security</td><td><strong>Enable first-hop L2 defenses (DHCP Snooping, Port Security, Storm Control)</strong><br/><small>DHCP snooping trust separation, <code>port-security</code> on access ports, and storm-control active</small></td><td>DHCP trust ports=0, no port-sec=27/27, storm-control=0/28 ports</td><td><span class="sev sev-crit">FAIL</span></td><td>Configure <code>dhcp-snooping</code>, <code>port-security</code> (802.1X/MAC limit), and <code>storm-control</code>.</td></tr></tbody>
+  </table>
+
+  <h2>5. Critical Findings (1)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-crit">CRITICAL</span> [C1] Management Plane Exposure (Cleartext HTTP/Telnet, Unrestricted Admins or Excessive Timeout)</h3>
+              <p class="loc"><strong>Location:</strong> System Interface / Admin (line 5)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Admin account(s) have <strong>no <code>trusthost</code> IP restriction</strong>: <code>admin</code> (profile <code>super_admin</code>), <code>tsadmin</code> (profile <code>super_admin</code>).</li><li><code>admin-https-ssl-versions</code> permits deprecated TLS/SSL: <code>tlsv1-1 tlsv1-2 tlsv1-3</code>.</li></ul>
+              <p><strong>Impact:</strong> Cleartext HTTP/Telnet exposes admin credentials on the wire; admin accounts without <code>trusthost</code> allow login attempts from any reachable subnet.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Remove <code>http</code> and <code>telnet</code> from <code>allowaccess</code> on all system/SVI interfaces; permit <code>https</code> and <code>ssh</code> only.</li><li>Configure <code>set trusthost1..N</code> on every admin account restricting access to management jump hosts/NMS.</li><li>Set <code>admintimeout</code> to <code>10</code> minutes and restrict <code>admin-https-ssl-versions</code> to <code>tlsv1-2 tlsv1-3</code>.</li></ul>
+            </div><h2>6. High Findings (4)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H1] Missing Password Complexity Policy and/or Centralized AAA (TACACS+/RADIUS)</h3>
+              <p class="loc"><strong>Location:</strong> Password Policy / User Auth (line 1)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li><code>config system password-policy</code> is disabled or not configured.</li><li>No centralized TACACS+, RADIUS, or LDAP server configured (<code>config user tacacs+</code> / <code>radius</code>).</li></ul>
+              <p><strong>Impact:</strong> Without an enforced password policy and centralized AAA, admins rely on static local passwords without complexity enforcement, central revocation, or MFA.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Enable <code>config system password-policy</code> (<code>set status enable</code>, <code>set minimum-length 12</code>, upper/lower/number/special requirements).</li><li>Integrate switch administration with centralized TACACS+ or RADIUS with MFA.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H2] Layer 2 VLAN Hopping Risks (Default VLAN 1 &amp; Unpruned Trunks)</h3>
+              <p class="loc"><strong>Location:</strong> Switch Interfaces (line 262)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>26 active switchport(s) use <strong>default VLAN 1</strong> as access or native VLAN: <code>port1, port2, port3, port4, port5, port6, port7, port8, port9, port12</code>.</li><li>1 trunk port(s) allow all VLANs (<code>all</code>/<code>1-4094</code> or unpruned): <code>port9</code>.</li></ul>
+              <p><strong>Impact:</strong> Using default VLAN 1 on active/native ports and allowing all VLANs across trunks increases lateral blast radius and enables 802.1Q VLAN-hopping attacks.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Assign a dedicated unused native VLAN (e.g., VLAN 999) on trunk ports and move access ports off VLAN 1.</li><li>Prune <code>allowed-vlans</code> on every trunk to only required VLAN IDs.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H3] Spanning Tree Protocol (STP) Loop &amp; Root-Hijack Risks</h3>
+              <p class="loc"><strong>Location:</strong> STP Settings (line 363)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>27/27 access port(s) lack <code>stp-bpdu-guard enabled</code>.</li><li>No ports have <code>stp-root-guard enabled</code> configured.</li></ul>
+              <p><strong>Impact:</strong> Disabling STP or omitting BPDU Guard/Root Guard allows rogue switches or loops on edge ports to crash the L2 broadcast domain or hijack the STP root bridge.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Keep global STP enabled and never set <code>stp-state disabled</code> on user/edge ports.</li><li>Enable <code>set stp-bpdu-guard enabled</code> on all edge/access ports and <code>set stp-root-guard enabled</code> on downstream links.</li></ul>
+            </div>
+            <div class="finding-card">
+              <h3><span class="sev sev-high">HIGH</span> [H4] Missing First-Hop L2 Defenses (DHCP Snooping, Port Security &amp; Storm Control)</h3>
+              <p class="loc"><strong>Location:</strong> Switch Ports / Global L2</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>No switchports configure <code>dhcp-snooping</code> (no trusted uplink / untrusted edge separation detected).</li><li>27 access port(s) lack <code>port-security</code> (802.1X / MAC auth / MAC limit).</li><li>Global <code>config switch storm-control</code> is disabled and 28 port(s) lack per-port storm-control.</li></ul>
+              <p><strong>Impact:</strong> Absence of DHCP snooping, port-security, and storm-control exposes the switching fabric to rogue DHCP spoofing, CAM exhaustion, and broadcast storms.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Enable DHCP snooping (<code>untrusted</code> on access ports, <code>trusted</code> on uplinks) and Dynamic ARP Inspection on access VLANs.</li><li>Configure <code>port-security</code> (802.1X or static/sticky MAC limits) and enable <code>storm-control</code> thresholds.</li></ul>
+            </div><h2>7. Medium Findings (1)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-med">MEDIUM</span> [M1] Time Synchronization (NTP) &amp; Centralized Syslog Telemetry Gaps</h3>
+              <p class="loc"><strong>Location:</strong> NTP / Syslog (line 814)</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>NTP synchronization uses unauthenticated NTP (<code>set authentication disable</code>, servers: <code>ntp1.fortinet.net, ntp2.fortinet.net</code>).</li><li>Syslog server <code>192.168.9.208</code> sends logs unencrypted (<code>mode=udp</code>, <code>enc-algorithm: disable</code>).</li><li><code>config log syslogd filter</code> restricts forwarding to <code>severity alert</code>, dropping warning/notice/informational security and link events.</li></ul>
+              <p><strong>Impact:</strong> Without authenticated NTP sync and unthrottled encrypted remote syslog, security events, link flaps, and login audits lack reliable timestamps or complete off-box retention.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Enable authenticated internal NTP (<code>config system ntp</code> with <code>set ntpsync enable</code> and <code>set authentication enable</code>).</li><li>Enable <code>config log syslogd setting</code> with reliable TLS transport (<code>set mode reliable</code>, <code>set enc-algorithm high</code>) and set <code>config log syslogd filter</code> <code>severity</code> to <code>information</code>.</li></ul>
+            </div><h2>8. Low Findings (1)</h2>
+            <div class="finding-card">
+              <h3><span class="sev sev-low">LOW</span> [L1] Switch Hygiene (Missing Login Banner, Residual SNMP/Encryption Settings or Port Descriptions)</h3>
+              <p class="loc"><strong>Location:</strong> Global / Physical Ports</p>
+              <p><strong>Evidence:</strong></p>
+              <ul><li>Neither <code>pre-login-banner</code> nor <code>post-login-banner</code> is enabled in <code>config system global</code>.</li><li><code>private-data-encryption</code> is <code>disable</code> in <code>config system global</code>.</li><li>SNMP service is disabled, but default/residual v1/v2c community entry remains configured (<code>public</code>).</li><li>20/28 active switchport(s) lack a <code>description</code>.</li><li>Active SPAN/port-mirror session(s) detected: <code>SOC_IDS</code> (verify authorized IDS/monitoring scope).</li></ul>
+              <p><strong>Impact:</strong> Missing login banners weaken legal notice posture, residual default SNMP communities risk accidental exposure if SNMP is enabled, and undocumented ports slow incident response.</p>
+              <p><strong>Remediation:</strong></p>
+              <ul><li>Enable <code>pre-login-banner</code> with authorized-use notice, enable <code>private-data-encryption</code>, remove unused <code>public</code> SNMP communities, and document/shut unused ports.</li></ul>
+            </div>
+
+  <h2>9. Interface &amp; Port Security Matrix (30 Interfaces)</h2>
+  <table>
+    <thead><tr><th>Interface</th><th>Status</th><th>Mode / VLAN</th><th>IP / Description</th><th>L2 Security Controls</th></tr></thead>
+    <tbody><tr><td><code>sys:internal</code><br/><small>L762–767</small></td><td><span class="sev sev-ok">Active</span></td><td><code>svi/mgmt</code></td><td><code>192.168.9.175 255.255.255.0</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port1</code><br/><small>L263–265</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port2</code><br/><small>L266–268</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port3</code><br/><small>L269–271</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port4</code><br/><small>L272–274</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port5</code><br/><small>L275–277</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port6</code><br/><small>L278–280</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port7</code><br/><small>L281–283</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port8</code><br/><small>L284–286</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port9</code><br/><small>L287–290</small></td><td><span class="sev sev-ok">Active</span></td><td><code>trunk (Native 1, Allow 1-4094)</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port10</code><br/><small>L291–294</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access (VLAN 101)</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port11</code><br/><small>L295–298</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access (VLAN 100)</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port12</code><br/><small>L299–301</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port13</code><br/><small>L302–304</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port14</code><br/><small>L305–307</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port15</code><br/><small>L308–310</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port16</code><br/><small>L311–313</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port17</code><br/><small>L314–316</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port18</code><br/><small>L317–319</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port19</code><br/><small>L320–322</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port20</code><br/><small>L323–325</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>—</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port21</code><br/><small>L326–329</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port22</code><br/><small>L330–333</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port23</code><br/><small>L334–337</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port24</code><br/><small>L338–341</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port25</code><br/><small>L342–345</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port26</code><br/><small>L346–349</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port27</code><br/><small>L350–353</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>port28</code><br/><small>L354–357</small></td><td><span class="sev sev-ok">Active</span></td><td><code>access</code></td><td><code>FortiLink Auto-ISL</code></td><td><code>NoNeg</code></td></tr><tr><td><code>internal</code><br/><small>L358–361</small></td><td><span class="sev sev-ok">Active</span></td><td><code>internal-cpu</code></td><td><code>Internal Switch CPU Port</code></td><td><code>NoNeg</code></td></tr></tbody>
+  </table>
+
+  <h2>10. Prioritized Remediation Roadmap</h2>
+  <h3>Phase 1: Immediate Actions (0–24 Hours)</h3>
+  <ol><li><strong>[C1] Management Plane Exposure (Cleartext HTTP/Telnet, Unrestricted Admins or Excessive Timeout):</strong> Remove <code>http</code> and <code>telnet</code> from <code>allowaccess</code> on all system/SVI interfaces; permit <code>https</code> and <code>ssh</code> only.</li></ol>
+  <h3>Phase 2: Short-Term Hardening (1–7 Days)</h3>
+  <ol><li><strong>[H1] Missing Password Complexity Policy and/or Centralized AAA (TACACS+/RADIUS):</strong> Enable <code>config system password-policy</code> (<code>set status enable</code>, <code>set minimum-length 12</code>, upper/lower/number/special requirements).</li><li><strong>[H2] Layer 2 VLAN Hopping Risks (Default VLAN 1 &amp; Unpruned Trunks):</strong> Assign a dedicated unused native VLAN (e.g., VLAN 999) on trunk ports and move access ports off VLAN 1.</li><li><strong>[H3] Spanning Tree Protocol (STP) Loop &amp; Root-Hijack Risks:</strong> Keep global STP enabled and never set <code>stp-state disabled</code> on user/edge ports.</li><li><strong>[H4] Missing First-Hop L2 Defenses (DHCP Snooping, Port Security &amp; Storm Control):</strong> Enable DHCP snooping (<code>untrusted</code> on access ports, <code>trusted</code> on uplinks) and Dynamic ARP Inspection on access VLANs.</li></ol>
+  <h3>Phase 3: Architectural &amp; Hygiene Modernization (7–30 Days)</h3>
+  <ol><li><strong>[M1] Time Synchronization (NTP) &amp; Centralized Syslog Telemetry Gaps:</strong> Enable authenticated internal NTP (<code>config system ntp</code> with <code>set ntpsync enable</code> and <code>set authentication enable</code>).</li><li><strong>[L1] Switch Hygiene (Missing Login Banner, Residual SNMP/Encryption Settings or Port Descriptions):</strong> Enable <code>pre-login-banner</code> with authorized-use notice, enable <code>private-data-encryption</code>, remove unused <code>public</code> SNMP communities, and document/shut unused ports.</li></ol>
+</body>
+</html>
